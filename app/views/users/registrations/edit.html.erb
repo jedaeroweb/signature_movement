@@ -1,104 +1,81 @@
-<% if params[:no_layout] %>
-<div class="modal-dialog">
-	<div class="modal-content">
-		<div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-			<h4 class="modal-title" id="myModalLabel">KB 망하게하기 서명</h4>
-		</div>
-		<div class="modal-body">
-<% end %>
-<div class="col-12">
-<%= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => { :method => :put,:multipart => true, :class=>'slboard_form' }) do |f| %>
-	<%= devise_error_messages! %>
+<% social = resource.social? %>
+<section class="account-edit sub_main">
+  <%= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => { :method => :put, :multipart => true }) do |f| %>
+    <%= render "users/shared/error_messages", resource: resource %>
 
-	<article class="card">
-		<div class="card-header">
-			<h3>필수입력 사항</h3>
-		</div>
-		<div class="card-body">
+    <div class="home-card">
+      <h2>서명 정보</h2>
 
-	<div class="form-group">
-  	<%= f.label :email ,:class => 'form-label' %>
-  	<%= f.email_field :email, :class=>'form-control form-control-lg' %>
-	</div>
-	<div class="form-group">
-  <%= f.label :password ,:class => 'form-label' %> <i>비밀번호 변경을 원하지 않으면 공백으로 제출</i><br />
-  <%= f.password_field :password,:class=>'form-control form-control-lg' %>
-	</div>
-	<div class="form-group">
- 		<%= f.label :password_confirmation ,:class => 'form-label' %>
-  	<%= f.password_field :password_confirmation, :class=>'form-control form-control-lg' %>
-	</div>
-	<div class="form-group">
- 		<%= f.label :current_password ,:class => 'form-label' %> <i>정보변경하려면 입력하세요</i><br />
- 		<%= f.password_field :current_password, :class=>'form-control form-control-lg',:required=>'required' %>
-	</div>
- 	<div class="form-group">
-  	<%= f.label :description ,:class => 'form-label' %>
-  	<%= f.text_field :description, :class=>'form-control form-control-lg' %>
+      <%= f.fields_for :user_pictures, (resource.user_pictures.presence || UserPicture.new) do |pp| %>
+        <% has_picture = pp.object.persisted? && pp.object.picture? %>
+        <div class="account-picture" data-controller="picture">
+          <span class="signature-photo">
+            <i class="material-icons" aria-hidden="true">person</i>
+            <%= tag.img src: (pp.object.picture.small_thumb.url if has_picture), alt: '', style: ('display:none' unless has_picture), data: { picture_target: 'image' } %>
+          </span>
+          <div>
+            <%= pp.label :picture, User.human_attribute_name(:photo), :class => 'form-label' %>
+            <%= pp.file_field :picture, :class => 'form-control', :accept => 'image/png,image/jpeg,image/gif', :data => { :action => 'change->picture#preview' } %>
+            <% if has_picture %>
+              <div class="form-check mt-2">
+                <%= pp.check_box :_destroy, :class => 'form-check-input', :data => { :action => 'change->picture#toggleDelete' } %>
+                <%= pp.label :_destroy, '사진 삭제', :class => 'form-check-label' %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <%= f.label :name, :class => 'form-label' %>
+          <%= f.text_field :name, :class => 'form-control', :required => true, :maxlength => 60, :autocomplete => 'name' %>
+        </div>
+        <div class="col-12 col-md-6">
+          <%= f.label :email, :class => 'form-label' %>
+          <%= f.email_field :email, :class => 'form-control', :required => true, :maxlength => 150, :autocomplete => 'email' %>
+        </div>
+        <div class="col-12">
+          <%= f.label :description, :class => 'form-label' %>
+          <%= f.text_field :description, :class => 'form-control', :maxlength => 150 %>
+        </div>
+        <div class="col-12">
+          <%= f.label :url, :class => 'form-label' %> <small>(선택)</small>
+          <%= f.url_field :url, :class => 'form-control', :maxlength => 150, :placeholder => 'https://' %>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-card">
+      <h2>비밀번호 변경</h2>
+      <p>바꿀 때만 입력하세요. 비워 두면 지금 비밀번호가 유지됩니다.</p>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <%= f.label :password, '새 비밀번호', :class => 'form-label' %>
+          <%= f.password_field :password, :class => 'form-control', :minlength => 6, :autocomplete => 'new-password' %>
+        </div>
+        <div class="col-12 col-md-6">
+          <%= f.label :password_confirmation, '새 비밀번호 확인', :class => 'form-label' %>
+          <%= f.password_field :password_confirmation, :class => 'form-control', :autocomplete => 'new-password' %>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-card">
+      <%= f.label :current_password, :class => 'form-label' %>
+      <div class="account-save">
+        <%= f.password_field :current_password, :class => 'form-control', :required => !social, :autocomplete => 'current-password', :'aria-describedby' => 'current_password_help' %>
+        <%= f.submit '저장', :class => 'btn btn-primary' %>
+      </div>
+      <div id="current_password_help" class="form-text"><%= social ? 'SNS로 가입한 회원은 이메일이나 비밀번호를 바꿀 때만 입력하세요.' : '저장하려면 현재 비밀번호를 입력하세요.' %></div>
+    </div>
+  <% end %>
+
+  <div class="account-leave">
+    <div>
+      <h2>회원탈퇴</h2>
+      <p>계정과 사진이 삭제되며 되돌릴 수 없습니다. 작성한 글은 지워지지 않으니, 필요하면 먼저 삭제해 주세요.</p>
+    </div>
+    <%= button_to '회원탈퇴', registration_path(resource_name), :method => :delete, :data => { :confirm => "정말로 탈퇴하시겠습니까?\n되돌릴 수 없습니다." }, :class => 'btn btn-outline-danger' %>
   </div>
-
-</div>
-</article>
-
-	<article class="card">
-		<div class="card-header">
-			<h3>선택입력 사항</h3>
-		</div>
-		<div class="card-body">
-
-	<div class="form-group">
-		<%= f.label :photo ,:class => 'form-label' %>
-		<br />
-		<%= f.fields_for :user_pictures do |pp| %>
-			<div
-				class="user-picture mb-3"
-				data-controller="picture"
-			>
-				<% if pp.object.persisted? && pp.object.picture? %>
-					<img
-						src="<%= pp.object.picture.url %>"
-						class="preview img-thumbnail mb-2"
-						width="120"
-						data-picture-target="image"
-					>
-
-					<div class="form-check mt-1">
-						<%= pp.check_box :_destroy,
-														 class: "form-check-input",
-														 data: { action: "change->picture#toggleDelete" } %>
-						<%= pp.label :_destroy, "삭제", class: "form-check-label" %>
-					</div>
-				<% else %>
-					<img
-						class="preview img-thumbnail mb-2"
-						width="120"
-						style="display:none"
-						data-picture-target="image"
-					>
-				<% end %>
-
-				<%= pp.file_field :picture,
-													data: { action: "change->picture#preview" } %>
-			</div>
-		<% end %>
-	</div>
-	<div class="form-group">
-  	<%= f.label :url ,:class => 'form-label' %>
-  	<%= f.url_field :url, :class=>'form-control form-control-lg' %>
-	</div>
-</div>
-</article>
-
-
-<div class="form-group actions">
-		<%= f.submit :class=>'btn btn-lg btn-primary btn-block' %>
-</div>
-
-<% end %>
-<article>
-	<h3>회원탈퇴</h3>
-	<p><%=t(:site_url) %>이 마음에 안드나요? <%= link_to '회원탈퇴',delete_confirm_user_path, :class=>'red' %>.</p>
-</article>
-<%= link_to t(:link_back), :back %>
-</div>
+</section>

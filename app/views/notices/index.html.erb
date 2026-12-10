@@ -20,7 +20,7 @@
 			<% unless @notices.empty? %>
 			<% @notices.each do |notice| %>
 			<tr>
-				<td><%= notice.user.name %></td>
+				<td><%= author_name(notice) %></td>
 				<td><%= link_to notice.title, notice  %></td>
 				<td class="text-end"><%=notice.impressionist_count(:filter=>:ip_address) %></td>
         <td class="text-end text-secondary"><%=time_ago_in_words notice.created_at.to_date %></td>

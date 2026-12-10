@@ -1,5 +1,5 @@
 <% breadcrumb :compliment, @compliment %>
-<%= render 'layouts/post', record: @compliment, tags: [@compliment.bank&.title, @compliment.compliment_category&.title], new_comment: @comment %>
+<%= render 'layouts/post', record: @compliment, new_comment: @comment %>
 <% content_for :json_ld do %>
   <script type="application/ld+json">
     <%= raw(json_escape(JSON.pretty_generate(json_ld_for_article(@compliment)))) %>

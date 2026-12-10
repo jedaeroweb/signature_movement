@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
   load_and_authorize_resource  except: [:index, :show, :create, :new_comment]
-  before_action :set_user, only: [:edit, :sign, :update, :destroy, :create_comment, :new_comment, :delete_confirm]
+  before_action :set_user, only: [:edit, :sign, :update, :destroy, :create_comment, :new_comment]
 
   def initialize(*params)
     super(*params)
@@ -164,11 +164,6 @@ class UsersController < ApplicationController
     end
   end
 
-  def delete_confirm
-  end
-
-
-
   # DELETE /users/1
   # DELETE /users/1.json
   def destroy
@@ -214,8 +209,9 @@ class UsersController < ApplicationController
   end
 
   # Never trust parameters from the scary internet, only allow the white list through.
+  # '내 서명 수정' 폼 전용. 이메일과 비밀번호는 현재 비밀번호를 확인하는 회원정보 수정에서만 바꾼다
   def user_params
-    params.require(:user).permit(:id, :name, :email, :password, :password_confirmation, :current_password, :photo, :description )
+    params.require(:user).permit(:description)
   end
 
   def comment_params

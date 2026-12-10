@@ -9,7 +9,7 @@
         <% @reports.each do |report| %>
           <li>
             <%= link_to report.title, report, :title => report.title %>
-            <span class="home-author"><%= report.user&.name %></span>
+            <span class="home-author"><%= author_name(report) %></span>
             <time datetime="<%= report.created_at.to_date.iso8601 %>"><%= report.created_at.strftime('%Y.%m.%d') %></time>
           </li>
         <% end %>

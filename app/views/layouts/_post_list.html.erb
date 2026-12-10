@@ -1,0 +1,37 @@
+<%# 피해신고, 칭찬 목록 공통 틀
+    records: 페이지 처리된 목록 %>
+<% model = records.klass %>
+<section class="post-list sub_main">
+  <%= render :partial => 'layouts/ad' %>
+  <div class="home-head">
+    <h2>전체 <small><%= number_with_delimiter(records.total_count) %>건</small></h2>
+    <%= link_to t(:link_new), new_polymorphic_path(model), :class => 'btn btn-primary' %>
+  </div>
+
+  <% if records.empty? %>
+    <p class="home-card home-empty"><%= t(:no_data) %></p>
+  <% else %>
+    <ul class="home-card">
+      <% records.each do |record| %>
+        <li>
+          <div class="post-summary">
+            <% post_tags(record).each do |tag_name| %><span class="post-tag"><%= tag_name %></span><% end %>
+            <h3><%= link_to record.title, record, :class => 'stretched-link' %></h3>
+            <% excerpt = record.content.to_plain_text.squish %>
+            <% if excerpt.present? %><p><%= excerpt.truncate(150) %></p><% end %>
+            <div class="post-meta">
+              <span><%= author_name(record) %></span>
+              <time datetime="<%= record.created_at.to_date.iso8601 %>"><%= record.created_at.strftime('%Y.%m.%d') %></time>
+            </div>
+          </div>
+          <dl>
+            <div><dt><%= t(:label_count) %></dt><dd><%= record.default_view_count + record.impressionist_count(:filter => :ip_address) %></dd></div>
+            <div><dt><%= t(:label_recommend_count) %></dt><dd><%= record.cached_votes_up %></dd></div>
+            <div><dt>댓글</dt><dd><%= record.comment_threads.size %></dd></div>
+          </dl>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <%= paginate records %>
+</section>

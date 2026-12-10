@@ -29,6 +29,11 @@ class User < ApplicationRecord
     admin
   end
 
+  # SNS로 가입했거나 연결한 회원. 가입 때 만든 임의 비밀번호를 본인이 모를 수 있다
+  def social?
+    user_authentications.exists?
+  end
+
   private
 
   def default_values

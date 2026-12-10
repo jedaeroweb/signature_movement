@@ -1,14 +1,14 @@
 <%# 피해신고, 칭찬 상세 공통 틀
-    record: 글, tags: 분류 이름 배열 %>
+    record: 글 %>
 <section class="post-detail sub_main">
   <article class="home-card" itemscope itemtype="http://schema.org/Article">
     <div class="post-head">
-      <% tags.compact.each do |tag_name| %>
+      <% post_tags(record).each do |tag_name| %>
         <span class="post-tag"><%= tag_name %></span>
       <% end %>
       <h2 itemprop="headline"><%= record.title %></h2>
       <p>
-        <% if record.user %><%= link_to record.user.name, user_path(record.user), :itemprop => 'author' %><% end %>
+        <% if record.user %><%= link_to record.user.name, user_path(record.user), :itemprop => 'author' %><% else %><span><%= author_name(record) %></span><% end %>
         <time datetime="<%= record.created_at.to_date.iso8601 %>" itemprop="datePublished"><%= record.created_at.strftime('%Y.%m.%d') %></time>
       </p>
     </div>

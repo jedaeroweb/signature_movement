@@ -13,7 +13,7 @@ class ComplimentsController < ApplicationController
   # GET /notices
   # GET /notices.json
   def index
-    @compliments = Compliment.where(enable: true).order('id desc').page(params[:page]).per(10)
+    @compliments = Compliment.where(enable: true).includes(:user, :bank, :compliment_category, :rich_text_content).order('id desc').page(params[:page]).per(10)
   end
 
   # GET /notices/1

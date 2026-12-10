@@ -9,7 +9,7 @@
         <% @compliments.each do |compliment| %>
           <li>
             <%= link_to compliment.title, compliment, :title => compliment.title %>
-            <span class="home-author"><%= compliment.user&.name %></span>
+            <span class="home-author"><%= author_name(compliment) %></span>
             <time datetime="<%= compliment.created_at.to_date.iso8601 %>"><%= compliment.created_at.strftime('%Y.%m.%d') %></time>
           </li>
         <% end %>

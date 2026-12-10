@@ -5,7 +5,7 @@
       <div class="sl_content_header">
         <h3><%= @propose.title %></h3>
         <p>
-          작성자 : <span><%= link_to @propose.user.name, user_path(@propose.user) %></span>
+          작성자 : <span><%= @propose.user ? link_to(@propose.user.name, user_path(@propose.user)) : author_name(@propose) %></span>
           <%= t(:label_created_at) %> : <span><%= get_dt_format(@propose.created_at.to_date) %></span>
         </p>
       </div>

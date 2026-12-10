@@ -91,7 +91,6 @@ SignatureMovement::Application.routes.draw do
   get 'kbsmind', to: 'home#kbsmind'
   get 'feed', to: 'home#feed'
   get 'privacy', to: 'home#privacy'
-  get 'user-delete-confirm', :to=>'users#delete_confirm', as: 'delete_confirm_user'
   get 'users/add_new_comment/:id', to: 'users#new_comment', as: 'new_comment_to_users'
   post 'users/add_new_comment', to: 'users#create_comment', as: 'create_comment_to_users'
 

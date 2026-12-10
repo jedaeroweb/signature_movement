@@ -13,7 +13,7 @@ class ReportsController < ApplicationController
   # GET /reports
   # GET /reports.json
   def index
-    @reports = Report.where(enable: true).order('id desc').page(params[:page]).per(10)
+    @reports = Report.where(enable: true).includes(:user, :report_category, :rich_text_content).order('id desc').page(params[:page]).per(10)
 
     respond_to do |format|
       format.html { render layout: layout } # index.html.erb

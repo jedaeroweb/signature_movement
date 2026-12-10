@@ -9,7 +9,7 @@
         <% @notices.each do |notice| %>
           <li>
             <%= link_to notice.title, notice, :title => notice.title %>
-            <span class="home-author"><%= notice.user&.name %></span>
+            <span class="home-author"><%= author_name(notice) %></span>
             <time datetime="<%= notice.created_at.to_date.iso8601 %>"><%= notice.created_at.strftime('%Y.%m.%d') %></time>
           </li>
         <% end %>

@@ -54,4 +54,15 @@ module ApplicationHelper
 
     simple_format(html)
   end
+
+  # 탈퇴한 회원의 글은 작성자 레코드가 없다
+  def author_name(record)
+    record.user&.name || '탈퇴한 회원'
+  end
+
+  # 피해신고, 칭찬 제목 위에 보여줄 분류 이름
+  def post_tags(record)
+    categories = record.is_a?(Compliment) ? [record.bank, record.compliment_category] : [record.report_category]
+    categories.compact.map(&:title)
+  end
 end

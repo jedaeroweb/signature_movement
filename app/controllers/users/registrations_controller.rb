@@ -1,5 +1,6 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   layout :layout
+  before_action -> { @title = @controller_name = '회원정보 수정' }, only: [:edit, :update]
 
   def index
     @users = User.order('id desc').page(params[:page]).per(10)
@@ -74,11 +75,14 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
 
+  # 로그인한 회원이 쓰는 화면은 사이트 메뉴가 있는 레이아웃을 사용
   def layout
     if params[:no_layout].present?
-      return false
+      false
+    elsif %w[edit update].include?(action_name)
+      'application'
     else
-      return 'user'
+      'user'
     end
   end
 
@@ -100,13 +104,21 @@ class Users::RegistrationsController < Devise::RegistrationsController
     json["success"] == true
   end
 
+  # SNS 회원은 현재 비밀번호 없이도 이메일과 비밀번호를 뺀 나머지를 고칠 수 있다
+  def update_resource(resource, params)
+    changes_login = params[:password].present? || (params[:email].present? && params[:email] != resource.email)
+    return super if !resource.social? || params[:current_password].present? || changes_login
+
+    resource.update_without_password(params.except(:email, :password, :password_confirmation, :current_password))
+  end
+
   def account_update_params
-    params.require(:user).permit(:name, :email, :password, :current_password, :description, user_pictures_attributes: [:id, :picture, :_destroy])
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, :description, :url, user_pictures_attributes: [:id, :picture, :_destroy])
   end
 
   private
 
   def resource_params
-    params.require(:user).permit(:name, :email, :password, :current_password, :description, user_pictures_attributes: [:id, :picture, :_destroy])
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, :description, :url, user_pictures_attributes: [:id, :picture, :_destroy])
   end
 end
