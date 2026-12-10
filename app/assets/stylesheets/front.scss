@@ -52,13 +52,68 @@
 }
 
 
-$default-bg : #eee;
-$default-color: $body-color;
+$default-bg : #f3f5f9;
+$default-color: var(--bs-body-color);
 $secondary-bg :#fff;
 $color-mode-type: data;
 
+/* 라이트 테마 색. 본문 글자는 배경 대비 7:1 이상이 되도록 맞춘다 */
 [data-bs-theme="light"] {
-  --bs-border-color : #ccc;
+  --bs-primary:#0a50b5;
+  --bs-primary-rgb:10, 80, 181;
+  --bs-primary-bg-subtle:#e2ecfb;
+  --bs-primary-text-emphasis:#0a3d8a;
+
+  --bs-body-color:#161b22;
+  --bs-body-color-rgb:22, 27, 34;
+  --bs-secondary-color:#414b58;
+  --bs-secondary-color-rgb:65, 75, 88;
+  --bs-secondary-bg:#e4e9f1;
+  --bs-tertiary-bg:#f0f3f8;
+
+  --bs-link-color:#0a4aa6;
+  --bs-link-color-rgb:10, 74, 166;
+  --bs-link-hover-color:#083a85;
+  --bs-link-hover-color-rgb:8, 58, 133;
+
+  --bs-border-color:#c3cbd7;
+  --bs-border-color-translucent:#d3dae4;
+
+  .btn-primary {
+    --bs-btn-bg:#0a50b5;--bs-btn-border-color:#0a50b5;
+    --bs-btn-hover-bg:#09479f;--bs-btn-hover-border-color:#09479f;
+    --bs-btn-active-bg:#083d88;--bs-btn-active-border-color:#083d88;
+    --bs-btn-disabled-bg:#0a50b5;--bs-btn-disabled-border-color:#0a50b5;
+  }
+  .btn-outline-primary {
+    --bs-btn-color:#0a4aa6;--bs-btn-border-color:#0a50b5;
+    --bs-btn-hover-bg:#0a50b5;--bs-btn-hover-border-color:#0a50b5;
+    --bs-btn-active-bg:#09479f;--bs-btn-active-border-color:#09479f;
+  }
+  .btn-secondary {
+    --bs-btn-bg:#4a5563;--bs-btn-border-color:#4a5563;
+    --bs-btn-hover-bg:#3a4350;--bs-btn-hover-border-color:#3a4350;
+    --bs-btn-active-bg:#323a45;--bs-btn-active-border-color:#323a45;
+  }
+  .btn-outline-secondary {
+    --bs-btn-color:#3f4957;--bs-btn-border-color:#7b8696;
+    --bs-btn-hover-bg:#4a5563;--bs-btn-hover-border-color:#4a5563;
+    --bs-btn-active-bg:#3a4350;--bs-btn-active-border-color:#3a4350;
+  }
+  .btn-success {
+    --bs-btn-bg:#11633d;--bs-btn-border-color:#11633d;
+    --bs-btn-hover-bg:#0d4f30;--bs-btn-hover-border-color:#0d4f30;
+    --bs-btn-active-bg:#0b4329;--bs-btn-active-border-color:#0b4329;
+  }
+  .btn-outline-danger {--bs-btn-color:#b02a37;--bs-btn-border-color:#b02a37}
+  .text-secondary {color:var(--bs-secondary-color) !important}
+  .nav-pills {--bs-nav-pills-link-active-bg:var(--bs-primary)}
+  .pagination {--bs-pagination-active-bg:var(--bs-primary);--bs-pagination-active-border-color:var(--bs-primary)}
+  .form-control, .form-select, trix-editor {border-color:#929dad}
+  .form-control:focus, .form-select:focus {border-color:var(--bs-primary)}
+  .form-check-input {border-color:#7b8696}
+  .form-check-input:checked {border-color:var(--bs-primary);background-color:var(--bs-primary)}
+  ::placeholder {color:#667181;opacity:1}
 }
 
 html,body {margin:0;padding:0; height:100%}
@@ -188,7 +243,8 @@ body:not(#special-page) {
 }
 
 .thead-default th {
-  background-color: #868e96;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
   font-weight: 600;
 }
 
@@ -394,7 +450,7 @@ aside h2 a span {
   margin: 0 0 0.7em;
   padding: 0 0 0.7em;
   font-weight: bold;
-  border-bottom: 1px solid #ccc
+  border-bottom: 1px solid var(--bs-border-color)
 }
 
 #section_main_bottom article a.more {
@@ -402,11 +458,11 @@ aside h2 a span {
   top: 0;
   right: 15px;
   text-decoration: none;
-  color: #999
+  color: var(--bs-secondary-color)
 }
 
 #section_main_bottom article a.more:hover {
-  color: #333;
+  color: var(--bs-body-color);
   text-decoration: underline
 }
 
@@ -427,7 +483,7 @@ aside h2 a span {
 
 #section_main_bottom article span.date {
   float: right;
-  color: #999
+  color: var(--bs-secondary-color)
 }
 
 #section_main_bottom .article2 {
@@ -512,7 +568,7 @@ aside h2 a span {
 
 #users_main .content_list {
   padding: 20px 30px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--bs-border-color);
   margin: 0 0 20px
 }
 
@@ -523,11 +579,11 @@ aside h2 a span {
 .comment_list h5 {
   margin: 5px 0 3px;
   padding: 0;
-  color: #666
+  color: var(--bs-secondary-color)
 }
 
 .comment_list .comment {
-  border-bottom: 1px dotted #ccc;
+  border-bottom: 1px dotted var(--bs-border-color);
   margin-bottom: 10px;
   padding-bottom: 10px
 }
@@ -608,7 +664,7 @@ aside article {
   background-repeat: no-repeat;
 }
 .google-b-icon {
-  border:1px solid #ccc;
+  border:1px solid var(--bs-border-color);
   text-indent:-9999px;
   margin-left:15px;
   background-color:#fff;
@@ -617,7 +673,7 @@ aside article {
   background-repeat:no-repeat;
 }
 .facebook-b-icon {
-  border:1px solid #ccc;
+  border:1px solid var(--bs-border-color);
   text-indent:-9999px;
   margin-left:15px;
   background-color:#fff;
@@ -626,7 +682,7 @@ aside article {
   background-repeat:no-repeat;
 }
 .twitter-b-icon {
-  border:1px solid #ccc;
+  border:1px solid var(--bs-border-color);
   text-indent:-9999px;
   margin-left:15px;
   background-color:#fff;
@@ -645,7 +701,7 @@ aside article {
 
 /* default */
 table td.sl_registered_date {
-  color: #999
+  color: var(--bs-secondary-color)
 }
 
 .vote a, .vote button {
@@ -673,7 +729,7 @@ table td.sl_registered_date {
   width: 100%;
   margin: 5px 0 0;
   padding: 10px 0;
-  background: #ccc
+  background: var(--bs-secondary-bg)
 }
 
 .sl_content_header h3 {
@@ -686,7 +742,7 @@ table td.sl_registered_date {
   float: right;
   margin: 0 20px 0 0;
   padding: 0;
-  color: #999;
+  color: var(--bs-secondary-color);
 }
 
 .sl_content_main {
@@ -715,7 +771,7 @@ table td.sl_registered_date {
 #sl_content_bottom_menu {
   float: left;
   width: 100%;
-  border-top: 1px solid #ccc;
+  border-top: 1px solid var(--bs-border-color);
   margin: 20px 0;
   padding: 10px 0
 }
@@ -732,16 +788,16 @@ table td.sl_registered_date {
   margin-bottom:1.5rem;
   padding:2.5rem;
   border-radius:.5rem;
-  background:#37474f;
+  background:#1f3350;
   color:#fff;
 
   h2 {margin:0 0 .5rem;font-size:2rem;font-weight:bold;line-height:1.35;word-break:keep-all}
-  p {margin:0 0 1.5rem;font-size:1.1rem;color:#dfe5e8;word-break:keep-all}
+  p {margin:0 0 1.5rem;font-size:1.1rem;color:#e6ecf5;word-break:keep-all}
 }
 
 .home-hero-actions {
   display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;
-  span {margin-left:.5rem;color:#dfe5e8}
+  span {margin-left:.5rem;color:#e6ecf5}
   b {font-size:1.35rem;color:#fff}
 }
 
@@ -1290,10 +1346,10 @@ table td.sl_registered_date {
 }
 
 @include color-mode(light) {
-  #faqList dt {border-color:#dee2e6}
-  #faqList dt a.title {background:#fff;color:#212529;text-decoration:none;transition:background-color .15s}
-  #faqList dt a.title:hover {background:#f8f9fa}
-  #faqList dt.on {margin-bottom:0;border-bottom:none;border-right:1px solid #dee2e6}
+  #faqList dt {border-color:var(--bs-border-color)}
+  #faqList dt a.title {background:#fff;color:var(--bs-body-color);text-decoration:none;transition:background-color .15s}
+  #faqList dt a.title:hover {background:var(--bs-tertiary-bg)}
+  #faqList dt.on {margin-bottom:0;border-bottom:none;border-right:1px solid var(--bs-border-color)}
   #faqList dt.on a.title,#faqList dt.on a.title:hover {background:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis);font-weight:bold;box-shadow:inset 4px 0 0 var(--bs-primary)}
-  #faqList dd {background:#fff;color:#212529;border:1px solid #dee2e6;border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}
+  #faqList dd {background:#fff;color:var(--bs-body-color);border:1px solid var(--bs-border-color);border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}
 }
