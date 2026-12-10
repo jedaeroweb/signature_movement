@@ -31,7 +31,6 @@ class User < ApplicationRecord
 
   private
 
-  
   def default_values
     self.name ||= '#'+SecureRandom.uuid
   end
