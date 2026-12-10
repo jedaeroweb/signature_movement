@@ -114,9 +114,13 @@ mark, rp, rt, ruby, summary, time {
 }
 
 /* layout */
+/* 내용이 짧아도 푸터가 화면 맨 아래에 오도록 */
+body:not(#special-page) {
+  display:flex;flex-direction:column;height:auto;min-height:100%;
+  > #mom {flex:1 0 auto}
+}
+
 #mom {
-  clear: both;
-  float: left;
   width: 100%;
   padding: 0
 }
@@ -188,13 +192,6 @@ mark, rp, rt, ruby, summary, time {
   font-weight: 600;
 }
 
-footer {
-  clear: both;
-  position: relative;
-  text-align: center
-}
-
-
 .alert-success {
   clear: both
 }
@@ -256,6 +253,7 @@ footer {
   > a:not(.btn) {color:var(--bs-secondary-color);text-decoration:none;white-space:nowrap}
   > a:not(.btn):hover {color:var(--bs-link-color)}
   .btn-outline-secondary:not(:hover) {color:var(--bs-body-color)}
+  .btn-outline-primary:not(:hover) {border-color:var(--bs-link-color);color:var(--bs-link-color)}
   #username {display:inline-block;max-width:9rem;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font-weight:bold;color:var(--bs-body-color)}
 }
 
@@ -296,8 +294,9 @@ footer {
     .dropdown > button::after {display:none}
     .dropdown-menu {position:static;display:block;width:100%;border:0;border-radius:0;background:none;font-size:inherit}
   }
+  .site-theme {display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:.75rem 1.25rem;border-top:1px solid var(--bs-border-color)}
   .site-account {
-    flex-wrap:wrap;margin-top:auto;padding:1.25rem;border-top:1px solid var(--bs-border-color);
+    flex-wrap:wrap;padding:1.25rem;border-top:1px solid var(--bs-border-color);
     > a:first-child {width:100%}
     .btn {flex:1}
     #username {max-width:100%}
@@ -343,11 +342,6 @@ aside h2 a span {
   display: block;
   width: 100%;
   text-align: center
-}
-
-footer address {
-  margin: 0;
-  line-height: 100%
 }
 
 .table-responsive table th,.table-responsive table td {
@@ -544,14 +538,43 @@ aside article {
 }
 
 /* footer */
-footer {
-  padding: 10px 0
+#site-footer {
+  flex:none;margin-top:2rem;border-top:1px solid var(--bs-border-color);background:var(--bs-body-bg);color:var(--bs-secondary-color);font-size:.9rem;
+
+  .footer-inner {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding-top:1.5rem;padding-bottom:1.5rem}
+  .footer-info {display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
+  ul {display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;margin:0;padding:0;list-style:none}
+  ul a {font-weight:bold;color:var(--bs-body-color);text-decoration:none}
+  address {margin:0;line-height:1.6}
+  address a {font-weight:600;color:var(--bs-body-color);text-decoration:none}
+  a:hover {color:var(--bs-link-color)}
+  .sep {margin:0 .5rem;opacity:.6}
 }
 
-footer ul {
-  list-style: none;
-  margin: 0 0 10px;
-  padding: 0
+/* 테마 전환 버튼 */
+.theme-toggle {
+  display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;padding:0;
+  border:1px solid var(--bs-border-color);border-radius:50%;background:var(--bs-body-bg);color:var(--bs-body-color);
+  box-shadow:var(--bs-box-shadow-sm);transition:background-color .2s, transform .2s;
+  &:hover {background:var(--bs-tertiary-bg)}
+  &:active {transform:scale(.94)}
+  &:focus-visible {outline:2px solid var(--bs-link-color);outline-offset:2px}
+  .icon-sun {color:#f5b301}
+  .icon-moon {display:none;color:#9ec5ff}
+}
+
+[data-bs-theme="dark"] {
+  .theme-toggle .icon-sun {display:none}
+  .theme-toggle .icon-moon {display:block}
+  #site-footer {background:#14171c}
+}
+
+@include media-breakpoint-up(lg) {
+  #site-footer {
+    .footer-inner {flex-direction:row;justify-content:space-between;min-height:5.5rem;padding-top:1rem;padding-bottom:1rem}
+    .footer-info {align-items:flex-end;text-align:right}
+    ul {justify-content:flex-end}
+  }
 }
 
 #sl-ad {margin-bottom:1.5rem}
@@ -1116,18 +1139,6 @@ table td.sl_registered_date {
   #section_main_bottom {
     margin-bottom: 0
   }
-  footer {
-    float: left;
-    background: var(--bs-secondary-bg);
-    border-radius: 5px;
-    width: 100%;
-    margin: 1% 0 0
-  }
-  footer address {
-    margin: 7px 0;
-    line-height: 170%;
-  }
-
   .model-board {grid-template-columns:1fr 1fr;gap:.75rem}
   .model-profile {flex-direction:column;gap:1.25rem}
   .model-profile img {width:100%}
@@ -1166,38 +1177,16 @@ table td.sl_registered_date {
     padding-left: 11px;
     padding-right: 11px
   }
-  #mom {
-    margin: 0 0 -51px;
-    min-height: 100%;
-  }
-
-  #main {
-    padding-bottom: 51px
-  }
   #main_main {padding-top:1.5rem}
 
   .sub_main {
     padding: 20px 0 40px
   }
-  footer {
-    clear: both;
-    position: relative;
-    width: 96%;
-    height: 100px;
-    margin: 0 2%;
-    text-align: center;
-    border-top: 1px solid $secondary-bg;
-  }
 }
 
 @media all and (min-width: 992px) {
-  #mom {
-    margin: 0 0 -4em;
-    min-height: 100%;
-  }
   #main {
-    position: relative;
-    padding-bottom: 4em
+    position: relative
   }
   #main_main {
     float: right;
@@ -1215,15 +1204,6 @@ table td.sl_registered_date {
   .modal-dialog {
     width: 728px
   }
-  footer {
-    clear: both;
-    position: relative;
-    width: 100%;
-    height: 4em;
-    margin: 0;
-    text-align: center;
-    background: $secondary-bg;
-  }
   /* aside */
 
   aside article {
@@ -1238,10 +1218,6 @@ table td.sl_registered_date {
     clear: both
   }
 
-  footer ul li a, footer address {
-    font-size: 12px;
-    font-weight: normal;
-  }
 }
 
 
@@ -1278,9 +1254,6 @@ table td.sl_registered_date {
     min-height: 1040px; /* 왼쪽에 겹쳐 놓인 aside 높이 */
     padding-left: 335px
   }
-  footer ul li a, footer address {
-    font-size: 14px
-  }
 }
 
 @media (min-width: 1200px) and (max-width: 1499px) {
@@ -1313,7 +1286,7 @@ table td.sl_registered_date {
   #faqList dt.on a.title {background:#495057;color:#fff;font-weight:bold;box-shadow:inset 4px 0 0 var(--bs-primary)}
   #faqList dd {border:1px solid var(--bs-border-color);border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}
   .page-header h1, .page-header h2 {color: var(--bs-body-color)}
-  header,footer,.jumbotron,.media,.home-card,.card-body,aside article,#faqList dt:not(.on) a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd {background-color:var(--bs-secondary-bg)}
+  header,.jumbotron,.media,.home-card,.card-body,aside article,#faqList dt:not(.on) a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd {background-color:var(--bs-secondary-bg)}
 }
 
 @include color-mode(light) {

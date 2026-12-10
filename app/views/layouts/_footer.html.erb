@@ -1,42 +1,17 @@
-<footer>
-  <div class="container">
-    <ul class="row">
-      <li class="col-4 text-center"><%= link_to t(:intro, scope: [:activerecord, :models]), intro_index_path %></li>
-      <li class="col-4 text-center"><%= link_to t(:sitemap, scope: [:activerecord, :models]), sitemap_index_path %></li>
-      <li class="col-4 dropdown text-center  d-flex justify-content-center">
-        <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-                           role: "button",
-                           'data-bs-toggle': "dropdown",
-                           'aria-expanded': "false" } do %>
-          <span><%=t(:theme) %></span>
-          <span class="current-theme-icon"></span>
-        <% end %>
-        <ul class="dropdown-menu">
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
-              <span class="icon">☀️</span>
-              <%=t(:light) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
-              <span class="icon">🌙</span>
-              <%=t(:dark) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
-              <span class="icon">🌓</span>
-              <%=t(:auto) %>
-            </button>
-          </li>
-        </ul>
-      </li>
-    </ul>
-    <div class="row">
-      <address class="col-12 text-center">
-        <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedearoweb) %></a><br class="d-block d-md-none" />
-        &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+<footer id="site-footer">
+  <div class="container footer-inner">
+    <%# 좁은 화면에서는 메뉴 창(_header)에 나온다 %>
+    <div class="footer-tools d-none d-lg-block">
+      <%= render 'layouts/theme_toggle' %>
+    </div>
+    <div class="footer-info">
+      <ul>
+        <li><%= link_to t(:intro, scope: [:activerecord, :models]), intro_index_path %></li>
+        <li><%= link_to t(:sitemap, scope: [:activerecord, :models]), sitemap_index_path %></li>
+        <li><%= link_to t(:improve, scope: [:activerecord, :models]), new_improve_path %></li>
+      </ul>
+      <address>
+        <a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener"><%= t(:jedearoweb) %></a><span class="sep">|</span>CopyLeft. 2020, jedaeroweb. All wrongs reserved.
       </address>
     </div>
   </div>

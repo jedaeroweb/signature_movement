@@ -30,6 +30,10 @@
             </li>
           </ul>
         </nav>
+        <div class="site-theme d-lg-none">
+          <span><%= t(:theme) %></span>
+          <%= render 'layouts/theme_toggle' %>
+        </div>
         <div class="site-account">
           <% if user_signed_in? %>
             <%= link_to edit_user_registration_path, :title => '회원정보 수정' do %><span id="username"><%= current_user.name %></span>님<% end %>
