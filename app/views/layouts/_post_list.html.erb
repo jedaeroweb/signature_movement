@@ -1,4 +1,4 @@
-<%# 피해신고, 칭찬 목록 공통 틀
+<%# 피해신고, 칭찬, 제안 목록 공통 틀
     records: 페이지 처리된 목록 %>
 <% model = records.klass %>
 <section class="post-list sub_main">
@@ -24,11 +24,13 @@
               <time datetime="<%= record.created_at.to_date.iso8601 %>"><%= record.created_at.strftime('%Y.%m.%d') %></time>
             </div>
           </div>
-          <dl>
-            <div><dt><%= t(:label_count) %></dt><dd><%= record.default_view_count + record.impressionist_count(:filter => :ip_address) %></dd></div>
-            <div><dt><%= t(:label_recommend_count) %></dt><dd><%= record.cached_votes_up %></dd></div>
-            <div><dt>댓글</dt><dd><%= record.comment_threads.size %></dd></div>
-          </dl>
+          <% if record.respond_to?(:default_view_count) %>
+            <dl>
+              <div><dt><%= t(:label_count) %></dt><dd><%= record.default_view_count + record.impressionist_count(:filter => :ip_address) %></dd></div>
+              <div><dt><%= t(:label_recommend_count) %></dt><dd><%= record.cached_votes_up %></dd></div>
+              <div><dt>댓글</dt><dd><%= record.comment_threads.size %></dd></div>
+            </dl>
+          <% end %>
         </li>
       <% end %>
     </ul>

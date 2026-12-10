@@ -188,12 +188,6 @@ mark, rp, rt, ruby, summary, time {
   font-weight: 600;
 }
 
-header {
-  position: relative;
-  float: left;
-  width: 100%
-}
-
 footer {
   clear: both;
   position: relative;
@@ -240,83 +234,79 @@ footer {
 }
 
 /* header */
+.site-header {
+  position:relative;z-index:10;float:left;width:100%;
+  background:$secondary-bg;border-bottom:1px solid var(--bs-border-color);
 
-header {
-  background: $secondary-bg;
+  > .container {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
+
+  h1 {flex:none;margin:0;font-size:1.6rem;font-weight:bold;letter-spacing:-.02em;white-space:nowrap}
+  h1 a {color:var(--bs-body-color);text-decoration:none}
+  h1 a:hover {color:var(--bs-primary)}
+
+  nav ul {margin:0;padding:0;list-style:none}
+  nav a, nav button {
+    display:block;width:100%;border:0;background:none;color:var(--bs-body-color);text-align:left;text-decoration:none;white-space:nowrap;
+  }
+  .active > a, .active > button {color:var(--bs-link-color);font-weight:bold}
 }
 
-header h1 {
-  position: relative;
-  float: left;
-  white-space: nowrap;
+.site-account {
+  display:flex;align-items:center;gap:.75rem;
+  > a:not(.btn) {color:var(--bs-secondary-color);text-decoration:none;white-space:nowrap}
+  > a:not(.btn):hover {color:var(--bs-link-color)}
+  .btn-outline-secondary:not(:hover) {color:var(--bs-body-color)}
+  #username {display:inline-block;max-width:9rem;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font-weight:bold;color:var(--bs-body-color)}
 }
 
-header h1 a {
-  float: left;
-  display: block;
-  text-decoration: none;
+/* 넓은 화면: 로고, 메뉴, 계정이 한 줄 */
+@include media-breakpoint-up(lg) {
+  .site-header {
+    .offcanvas-body {flex:1;align-items:center;justify-content:flex-end;gap:1.5rem}
+    nav > ul {display:flex;gap:.25rem}
+    nav > ul > li {position:relative}
+    nav > ul > li > a, nav > ul > li > button {
+      display:flex;align-items:center;height:4.5rem;padding:0 1rem;box-shadow:inset 0 0 0 var(--bs-primary);font-size:1.05rem;
+    }
+    nav > ul > li > a:hover, nav > ul > li > button:hover {color:var(--bs-link-color)}
+    nav > ul > li.active > a, nav > ul > li.active > button {box-shadow:inset 0 -3px 0 var(--bs-primary)}
+    .dropdown-menu {padding:.4rem 0}
+    .dropdown-menu[data-bs-popper] {margin-top:0}
+    .dropdown-menu a {padding:.5rem 1.25rem}
+    .dropdown-menu a:hover {background:var(--bs-tertiary-bg)}
+  }
+  .site-account {padding-left:1.5rem;border-left:1px solid var(--bs-border-color)}
 }
 
-header h1 a:hover {
-  color: red;
+/* 좁은 화면: 메뉴와 계정을 옆에서 열리는 창으로 */
+@include media-breakpoint-down(lg) {
+  .site-header {
+    > .container {min-height:3.5rem}
+    h1 {font-size:1.35rem}
+    .offcanvas-lg {--bs-offcanvas-width:min(85%, 340px)}
+    .offcanvas-header {border-bottom:1px solid var(--bs-border-color)}
+    .offcanvas-body {display:flex;flex-direction:column;padding:0}
+
+    nav a, nav button {padding:.85rem 1.25rem;font-size:1.05rem}
+    nav a:hover {background:var(--bs-tertiary-bg)}
+    nav li.active > a {background:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis)}
+    /* 제안하기는 펼친 채로 제목처럼 보여준다 */
+    .dropdown {margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--bs-border-color)}
+    .dropdown > button {pointer-events:none;padding-bottom:.35rem;font-size:.9rem;font-weight:normal;color:var(--bs-secondary-color)}
+    .dropdown > button::after {display:none}
+    .dropdown-menu {position:static;display:block;width:100%;border:0;border-radius:0;background:none;font-size:inherit}
+  }
+  .site-account {
+    flex-wrap:wrap;margin-top:auto;padding:1.25rem;border-top:1px solid var(--bs-border-color);
+    > a:first-child {width:100%}
+    .btn {flex:1}
+    #username {max-width:100%}
+  }
 }
 
-header nav {
-  position: relative;
-  float: right;
-  z-index: 8;
-  background : none;
-}
-
-header nav li {
-  float: left;
-  list-style: none
-}
-
-header nav ul.nav-pills > li + li {
-  margin-left: 20px
-}
-
-header nav a {
-  float: left;
-  font-size: 1.3em;
-  text-decoration: none
-}
-
-header ul.dropdown-menu li {
-  float:none;
-  display:block;
-  padding: 0;
-}
-
-header ul.dropdown-menu li a {
-  float: none;
-  padding: 0.3rem 1.5rem;
-  display:block;
-  white-space: nowrap;
-}
-
-#mobile_menu {cursor:pointer;display:none;z-index:999;padding:0;border:0;background:none;color:inherit;i {display:block;font-size:35px}}
-
-#top_menu {
-  position: absolute;
-  top: 5px;
-  right: 30px;
-  float: left;
-  z-index: 9
-}
-
-#top_menu ul {
-  float: right;
-  margin: 0;
-  padding: 0;
-  list-style: none
-}
-
-#top_menu li {
-  float: left;
-  margin: 0 10px 0 0;
-  padding: 0
+#mobile_menu {
+  margin-right:-.5rem;padding:.4rem .5rem;border:0;border-radius:.375rem;background:none;color:inherit;
+  i {display:block;font-size:30px}
 }
 
 #login-page h1 {
@@ -366,7 +356,7 @@ footer address {
 
 #faqCategoryList {margin-bottom:2rem}
 #faqList dt {border-top:1px solid var(--bs-border-color);margin:0;padding:0;border-bottom:1px solid var(--bs-border-color);margin-bottom:10px}
-#faqList dt a {display:block;padding:20px;position:relative;background:#fff}
+#faqList dt a {display:block;padding:20px 45px 20px 20px;position:relative;background:#fff}
 #faqList dt.on a {background:#eee}
 #faqList dt a span {position:absolute;top:15px;right:10px;font-weight:bold}
 #faqList dd {background:$secondary-bg;padding:20px;margin-bottom:30px}
@@ -510,54 +500,6 @@ footer address {
   background: #ccc
 }
 
-/* propose */
-#propose_main .content_list, #model_main .media {
-  float: left;
-  margin: 20px 0;
-  padding: 2%;
-  width: 100%
-}
-
-#model_main .media-list {list-style:none}
-
-#propose_main .content_list_head {
-  border-bottom: 1px dotted #CCCCCC;
-  padding: 5px 0;
-  position: relative
-}
-
-#propose_main .content_list_title {
-  padding: 10px 0;
-  position: relative;
-}
-
-#propose_main .content_list_date {
-  color: #999;
-  float: right;
-}
-
-#propose_main .content_list_content {
-  padding: 20px;
-}
-
-#propose_main #propose_new {
-  padding: 40px;
-}
-
-#propose_main #propose_form label {
-  color: #333;
-}
-
-#model_main .media a img {float:left;margin-right:2rem}
-#model_main .media-body {float:left}
-
-#slboard_model_main ul.media-list {
-  clear: both;
-  float: left;
-  width: 100%;
-  margin: 20px 0
-}
-
 #main_img {
   float: left;
   width: 100%;
@@ -578,22 +520,6 @@ footer address {
   padding: 20px 30px;
   border: 1px solid #ccc;
   margin: 0 0 20px
-}
-
-#sl_model_show article {
-  margin-bottom: 20px
-}
-
-#sl_model_show article h3 {
-  margin: 0 0 7px;
-  padding: 5px 10px
-}
-
-#sl_model_show article div {
-  background-color: var(--bs-secondary-bg);
-  margin: 0 0 7px;
-  padding: 15px 10px;
-  border-radius: 5px
 }
 
 .comment_list {
@@ -898,10 +824,11 @@ table td.sl_registered_date {
 
 /* 피해신고, 칭찬 목록 */
 .post-list {
-  ul {margin:0 0 1.5rem;padding:0;list-style:none}
+  ul {margin:0 0 1.5rem;padding:0;overflow:hidden;list-style:none}
   li {position:relative;display:flex;align-items:center;gap:2rem;padding:1.25rem 1.5rem}
   li + li {border-top:1px solid var(--bs-border-color-translucent)}
-  li:hover {background:var(--bs-tertiary-bg)}
+  li:nth-child(even) {background:rgba(var(--bs-emphasis-color-rgb), .04)}
+  li:hover {background:rgba(var(--bs-emphasis-color-rgb), .08)}
   li:hover h3 a {color:var(--bs-link-color)}
 
   h3 {margin:0 0 .3rem;font-size:1.1rem;font-weight:bold;line-height:1.45;overflow-wrap:anywhere}
@@ -920,6 +847,7 @@ table td.sl_registered_date {
 /* 피해신고, 칭찬 상세 */
 .post-detail {
   > article {padding:2rem}
+  > article + .btn {margin-top:1.25rem}
 }
 
 .post-tag {
@@ -939,6 +867,99 @@ table td.sl_registered_date {
   img {max-width:100%;height:auto}
 }
 
+.post-foot > div:last-child:not(.vote) {margin-left:auto}
+
+/* 광고모델 제안 */
+.model-board {
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr));gap:1rem;margin-bottom:1.5rem;
+  article {position:relative;display:flex;flex-direction:column;overflow:hidden}
+  article:hover {border-color:var(--bs-primary)}
+  img {display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  h3 {margin:1rem 1.1rem .3rem;font-size:1.1rem;font-weight:bold;overflow-wrap:anywhere}
+  h3 a {color:var(--bs-body-color);text-decoration:none}
+  p {
+    display:-webkit-box;margin:0 1.1rem .75rem;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    font-size:.95rem;color:var(--bs-secondary-color);
+  }
+  .vote {position:relative;z-index:2;align-self:flex-start;margin:auto 1.1rem 1rem}
+}
+
+.model-profile {
+  display:flex;gap:1.75rem;margin-bottom:1.75rem;
+  > a {flex:none}
+  > div {flex:1;min-width:0}
+  img {display:block;width:240px;aspect-ratio:1;border-radius:.5rem;object-fit:cover}
+  .post-head {margin-bottom:1.25rem}
+}
+
+.model-profile h3, .model-profile + h3 {margin:0 0 .5rem;font-size:1rem;font-weight:bold;color:var(--bs-secondary-color)}
+.model-comment {
+  padding:1.25rem 1.5rem;border-left:4px solid var(--bs-primary);border-radius:.25rem;background:var(--bs-tertiary-bg);
+  line-height:1.8;overflow-wrap:anywhere;
+  p:last-child {margin-bottom:0}
+}
+.model-comment + .post-foot {margin-top:1.75rem}
+
+/* 사이트 소개 */
+.intro {
+  article {margin-bottom:1.25rem;padding:2rem;line-height:1.8}
+  h2 {margin:0 0 1.25rem;font-size:1.3rem;font-weight:bold;line-height:1.4}
+  p {margin-bottom:.75rem}
+  p:last-child {margin-bottom:0}
+  blockquote {margin:0;padding:1.25rem 1.5rem;border-left:4px solid var(--bs-primary);border-radius:.25rem;background:var(--bs-tertiary-bg);font-size:1.05rem}
+}
+
+.intro-goals {
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr));gap:.6rem 2rem;margin:0;padding:0;list-style:none;
+  li {display:flex;gap:.6rem;line-height:1.5}
+  i {flex:none;font-size:22px;color:var(--bs-primary)}
+}
+
+.intro-source {
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--bs-border-color-translucent);
+  img {flex:none}
+}
+
+/* 사이트맵 */
+.sitemap {
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));gap:1.25rem;
+  .home-card {padding:1.5rem}
+  h2 {margin:0 0 .75rem;padding-bottom:.75rem;border-bottom:1px solid var(--bs-border-color-translucent);font-size:1.1rem;font-weight:bold}
+  ul {margin:0;padding:0;list-style:none}
+  li a {display:block;margin:0 -.6rem;padding:.45rem .6rem;border-radius:.25rem;color:var(--bs-body-color);text-decoration:none}
+  li a:hover {background:var(--bs-tertiary-bg);color:var(--bs-link-color)}
+  p {margin:0;padding:.45rem 0;overflow-wrap:anywhere}
+}
+
+/* 제안 쓰기 */
+.post-form {
+  .home-card {display:grid;grid-template-columns:minmax(0, 1fr);gap:1.25rem;padding:1.75rem}
+  .home-card p {margin:0;color:var(--bs-secondary-color)}
+  .form-label {margin-bottom:.35rem;font-size:.95rem}
+  trix-editor {min-height:14rem}
+}
+
+.post-form-actions {
+  display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.25rem;
+  .btn {min-width:7rem}
+}
+
+.model-picture {
+  display:flex;align-items:center;gap:1.25rem;
+  > div {flex:1;min-width:0}
+  > span {
+    position:relative;display:flex;flex:none;align-items:center;justify-content:center;width:120px;height:120px;overflow:hidden;
+    border-radius:.5rem;background:var(--bs-tertiary-bg);color:var(--bs-secondary-color);
+  }
+  img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+}
+
+.post-form .improve-done {
+  justify-items:center;padding:3rem 1.5rem;text-align:center;
+  i {font-size:56px;color:var(--bs-success)}
+  h2 {margin:0;font-size:1.4rem;font-weight:bold}
+}
+
 /* 회원정보 수정 */
 .account-edit {
 
@@ -955,6 +976,17 @@ table td.sl_registered_date {
   .signature-photo {position:relative;width:88px;height:88px}
   .signature-photo i {font-size:44px}
   .signature-photo img {position:absolute;inset:0;background:var(--bs-tertiary-bg)}
+}
+
+.account-intro {
+  margin-bottom:1.25rem;
+  p {margin:0;color:var(--bs-secondary-color)}
+  p:first-child {margin-bottom:.25rem;font-size:1.1rem;color:var(--bs-body-color)}
+}
+
+.account-submit {
+  text-align:right;
+  .btn {min-width:12rem}
 }
 
 .account-save {
@@ -1014,76 +1046,6 @@ table td.sl_registered_date {
 
 
 @media all and (max-width: 767px) {
-  #top_menu {display:none}
-  #mobile_menu {display:block;position:absolute;top:5px;right:10px;}
-
-  header {
-    border-bottom: 0;
-    margin: 0;
-  }
-  header h1 {
-    margin-top: 2%;
-    margin-bottom: 2%;
-    font-size: 1.6em
-  }
-  header h1 a {
-    display:inline;
-    background: none;
-    text-indent: 0;
-    font-weight: bold
-  }
-  header h1 a:hover, header h1 a:hover {
-    text-decoration: none
-  }
-
-  header nav {
-    float: left;
-    width: 100%;
-    margin: 0;
-    padding: 0
-  }
-  header nav ul {
-    float: left;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    border-radius: 5px
-  }
-  header nav ul li, header ul li a {
-    clear: both;
-    float: left;
-    width: 100%;
-    text-align: left;
-  }
-  header nav ul.nav-pills > li + li {
-    margin-left: 0
-  }
-  header nav ul li {
-    margin: 0;
-    padding: 0;
-  }
-  header nav ul li a {
-    display: block;
-    border-bottom: 1px solid var(--bs-border-color);
-    text-indent: 1em;
-    padding: 10px;
-    border-radius: 0;
-  }
-
-  /* 주 메뉴는 한 줄로 표시 */
-  header nav ul.nav-pills {justify-content:space-between;flex-wrap:nowrap}
-  header nav ul.nav-pills > li {width:auto;clear:none}
-  header nav ul.nav-pills > li > a {padding:8px 0;border-bottom:0;font-size:1rem;text-indent:0;white-space:nowrap}
-  header nav ul.dropdown-menu {width:auto;padding:.25rem 0}
-  header nav ul.dropdown-menu li a {float:none;padding:.6rem 1rem;border-bottom:0;font-size:1rem;text-indent:0}
-
-  header nav ul li a:hover {
-    text-decoration: none;
-  }
-  header nav ul li a:active {
-    color: red
-  }
-
   #mom {
     float: left;
     clear: both;
@@ -1166,18 +1128,20 @@ table td.sl_registered_date {
     line-height: 170%;
   }
 
-  .side_nav {
-    --bs-offcanvas-width:min(80%, 320px);
-    padding:1.25rem;
-    .btn-close {position:absolute;top:1rem;right:1rem}
-    h2 {margin-right:2rem;font-size:1.3rem}
-  }
-
+  .model-board {grid-template-columns:1fr 1fr;gap:.75rem}
+  .model-profile {flex-direction:column;gap:1.25rem}
+  .model-profile img {width:100%}
+  .post-form .home-card {padding:1.25rem}
+  .model-picture > span {width:88px;height:88px}
+  .post-form-actions .btn {flex:1}
   .post-list li {flex-direction:column;align-items:stretch;gap:.6rem;padding:1rem}
   .post-list dl {gap:1rem}
   .post-list dl > div {display:flex;gap:.3rem;font-size:.85rem}
   .post-list dt {font-size:inherit}
   .home-hero, .signature-detail, .post-detail > article, .account-edit .home-card {padding:1.25rem}
+  .intro article {padding:1.25rem}
+  .intro blockquote {padding:1rem 1.1rem;font-size:1rem}
+  .account-submit .btn {width:100%}
   .account-leave {flex-direction:column;align-items:flex-start;gap:1rem}
   .home-tabs .nav-item {flex:1}
   .home-tabs .nav-link {padding:.7rem .5rem;text-align:center}
@@ -1203,31 +1167,15 @@ table td.sl_registered_date {
     padding-right: 11px
   }
   #mom {
-    margin: -91px 0 -51px;
+    margin: 0 0 -51px;
     min-height: 100%;
   }
 
   #main {
-    padding-top: 91px;
     padding-bottom: 51px
   }
-  header {
-    height: 90px;
-    border-bottom: 1px solid #ccc;
-  }
-
-  header h1 a {display:block;margin-top:1.5rem}
-  header h1 {font-size:1.5rem}
-  header nav a {font-size:1.1em}
   #main_main {padding-top:1.5rem}
 
-  header nav ul {
-    clear: both;
-    float: left;
-    width: 100%;
-    margin: 30px 0 0;
-    padding: 0
-  }
   .sub_main {
     padding: 20px 0 40px
   }
@@ -1244,12 +1192,11 @@ table td.sl_registered_date {
 
 @media all and (min-width: 992px) {
   #mom {
-    margin: -5em 0 -4em;
+    margin: 0 0 -4em;
     min-height: 100%;
   }
   #main {
     position: relative;
-    padding-top: 5em;
     padding-bottom: 4em
   }
   #main_main {
@@ -1259,28 +1206,6 @@ table td.sl_registered_date {
     padding-bottom: 60px;
   }
 
-  header {
-    height: 5em;
-    padding:1.5rem;
-    background: $secondary-bg;
-    border-bottom: 1px solid var(--bs-secondary-bg);
-  }
-  header h1 {
-    position: relative;
-    z-index: 9;
-    padding: 0
-  }
-
-
-  header nav {
-    float: right;
-    z-index: 9;
-    margin: 20px 0 0
-  }
-  header nav ul {
-    margin: 10px 0 0 0;
-    padding: 0
-  }
   .sub_main {
     padding-bottom: 40px
   }
@@ -1324,7 +1249,6 @@ table td.sl_registered_date {
 @media all and (min-width: 992px) and (max-width: 1200px) {
   .jumbotron {margin-top:1rem;margin-bottom:1.5rem}
   #aside-ad {display:none}
-  header nav ul {float:right}
   aside article {
     min-height:8rem
   }
@@ -1341,8 +1265,6 @@ table td.sl_registered_date {
     width: 300px;
     margin: 0
   }
-
-  header nav ul {float: right}
 
   .jumbotron {margin-top:0;margin-bottom:1.5rem}
   .sub_main {
@@ -1369,8 +1291,6 @@ table td.sl_registered_date {
     font-size: 18px
   }
 
-  #top_menu {top:20px}
-
   .container {
     width: 1500px
   }
@@ -1389,8 +1309,18 @@ table td.sl_registered_date {
     background-color: var(--bs-body-bg);
   }
 
-  #faqList dt.on a {background:#ccc}
+  #faqList dt.on {margin-bottom:0;border-bottom:none;border-right:1px solid var(--bs-border-color)}
+  #faqList dt.on a.title {background:#495057;color:#fff;font-weight:bold;box-shadow:inset 4px 0 0 var(--bs-primary)}
+  #faqList dd {border:1px solid var(--bs-border-color);border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}
   .page-header h1, .page-header h2 {color: var(--bs-body-color)}
-  header,footer,.jumbotron,.media,.home-card,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd,#faqList dt a.title {background-color:var(--bs-secondary-bg)}
-  nav#main-menu .active > a {color:#0cf}
+  header,footer,.jumbotron,.media,.home-card,.card-body,aside article,#faqList dt:not(.on) a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd {background-color:var(--bs-secondary-bg)}
+}
+
+@include color-mode(light) {
+  #faqList dt {border-color:#dee2e6}
+  #faqList dt a.title {background:#fff;color:#212529;text-decoration:none;transition:background-color .15s}
+  #faqList dt a.title:hover {background:#f8f9fa}
+  #faqList dt.on {margin-bottom:0;border-bottom:none;border-right:1px solid #dee2e6}
+  #faqList dt.on a.title,#faqList dt.on a.title:hover {background:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis);font-weight:bold;box-shadow:inset 4px 0 0 var(--bs-primary)}
+  #faqList dd {background:#fff;color:#212529;border:1px solid #dee2e6;border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}
 }

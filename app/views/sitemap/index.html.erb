@@ -1,23 +1,43 @@
 <% breadcrumb :sitemap %>
-<section id="section_sitemap" class="row">
-  <h2 class="col-12 no-display-title">><%= t(:sitemap, scope: [:activerecord, :models]) %></h2>
-  <article class="col-12">
-    <h3>메인메뉴</h3>
-    <ul>
-      <li><%= link_to t(:report, scope: [:activerecord, :models]), reports_path %></li>
-      <li><%= link_to t(:compliment, scope: [:activerecord, :models]), compliments_path %></li>
-      <li><%= link_to t(:faq, scope: [:activerecord, :models]), faqs_path %></li>
-      <li><%= link_to t(:propose, scope: [:activerecord, :models]), proposes_path %></li>
-      <li><%= link_to t(:ad_model, scope: [:activerecord, :models]), ad_models_path %></li>
-      <li><%= link_to t(:improve, scope: [:activerecord, :models]), new_improve_path %></a></li>
-    </ul>
-  </article>
-  <article class="col-12">
-    <h3>하단 메뉴</h3>
-    <ul>
-      <li><%= link_to t(:intro, scope: [:activerecord, :models]), intro_index_path %></li>
-      <li>email:<%= mail_to t(:email_webmaster) %></li>
-      <li><%= link_to t(:sitemap, scope: [:activerecord, :models]), sitemap_index_path %></li>
-    </ul>
-  </article>
+<%
+  model_name = ->(key) { t(key, scope: [:activerecord, :models]) }
+  groups = {
+    '서명' => [
+      [t(:home), root_path],
+      ['서명 목록', users_path],
+      ([t(:sign), new_user_registration_path] unless user_signed_in?)
+    ],
+    '게시판' => [
+      [model_name.(:report), reports_path],
+      [model_name.(:compliment), compliments_path],
+      [model_name.(:faq), faqs_path],
+      [model_name.(:notice), notices_path],
+      ['KB관련 기사', articles_path]
+    ],
+    t(:menu_propose) => [
+      [model_name.(:propose), proposes_path],
+      [model_name.(:ad_model), ad_models_path],
+      [model_name.(:improve), new_improve_path]
+    ],
+    '회원' => (user_signed_in? ? [['회원정보 수정', edit_user_registration_path]] : [[t(:login), new_user_session_path], ['비밀번호 찾기', new_user_password_path]]),
+    '안내' => [
+      [model_name.(:intro), intro_index_path]
+    ]
+  }
+%>
+<section class="sitemap sub_main">
+  <% groups.each do |title, links| %>
+    <nav class="home-card" aria-label="<%= title %>">
+      <h2><%= title %></h2>
+      <ul>
+        <% links.compact.each do |name, path| %>
+          <li><%= link_to name, path %></li>
+        <% end %>
+      </ul>
+    </nav>
+  <% end %>
+  <div class="home-card">
+    <h2>문의</h2>
+    <p><%= mail_to t(:email_webmaster) %></p>
+  </div>
 </section>

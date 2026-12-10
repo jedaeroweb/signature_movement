@@ -45,6 +45,11 @@ crumb :proposes do
   link t('activerecord.models.propose'), proposes_path
 end
 
+crumb :propose do |propose|
+  link propose.title, propose_path(propose)
+  parent :proposes
+end
+
 crumb :ad_models do
   link t('activerecord.models.ad_model'), ad_models_path
 end

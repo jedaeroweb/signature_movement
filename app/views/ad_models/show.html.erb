@@ -1,25 +1,30 @@
 <% breadcrumb :ad_model, @ad_model %>
-<section id="sl_model_show" class="sub_main row">
-	<h2 class="col-12"><%= @ad_model.title %></h2>
-	<p class="col-12">작성자 :<%= author_name(@ad_model) %>&nbsp;&nbsp;&nbsp; 작성일 : <%= @ad_model.created_at %></p>
-	<div class="slboard_content col-12">
-		<figure>
-			<%=image_tag @ad_model.photo.medium_thumb.url, :alt=>@ad_model.title %>
-		</figure>
-    <article>
-				<h3>추천사</h3>
-				<div class="sl_content_text"><%=simple_format sanitize(@ad_model.description.to_s.gsub(/\n/, '<br />'), :tags => %w(br img a)) %></div>
-			</article>
-			<article>
-				<h3>추천받은 모델의 소감</h3>
-				<div class="sl_content_text"><%=simple_format sanitize(@ad_model.content.to_s.gsub(/\n/, '<br />'), :tags => %w(br img a)) %></div>
-			</article>
-		<div class="row">
-			<div class="btn-group btn-group-lg col-12 mt-3" role="group">
-				<%=link_to t(:link_list),ad_models_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-			</div>
-		</div>
-		</div>
+<section class="post-detail sub_main" data-controller="hello">
+  <article class="home-card">
+    <div class="model-profile">
+      <%= link_to @ad_model.photo.url, :title => '사진 크게 보기', "data-fancybox" => "gallery" do %>
+        <%= image_tag @ad_model.photo.medium_thumb.url, :alt => @ad_model.title %>
+      <% end %>
+      <div>
+        <div class="post-head">
+          <h2><%= @ad_model.title %></h2>
+          <p>
+            <% if @ad_model.user %><%= link_to @ad_model.user.name, user_path(@ad_model.user) %><% else %><span><%= author_name(@ad_model) %></span><% end %>
+            <time datetime="<%= @ad_model.created_at.to_date.iso8601 %>"><%= @ad_model.created_at.strftime('%Y.%m.%d') %></time>
+          </p>
+        </div>
+        <h3><%= AdModel.human_attribute_name(:description) %></h3>
+        <%= simple_format(h(@ad_model.description)) %>
+      </div>
+    </div>
+
+    <h3><%= AdModel.human_attribute_name(:content) %></h3>
+    <div class="model-comment"><%= rich_content(@ad_model.content) %></div>
+
+    <%= render 'layouts/post_foot', record: @ad_model %>
+  </article>
+
+  <%= link_to t(:link_list), ad_models_path, :class => 'btn btn-secondary' %>
 </section>
 <% content_for :json_ld do %>
 	<script type="application/ld+json">

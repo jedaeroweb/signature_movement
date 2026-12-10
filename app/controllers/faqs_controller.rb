@@ -6,7 +6,6 @@ class FaqsController < ApplicationController
     @controller_name=t('activerecord.models.faq')
     @title=t('activerecord.models.faq')
     @meta_description=t(:meta_description_faq)
-    @page_itemtype="http://schema.org/FAQPage"
   end
   # GET /faqs
   # GET /faqs.json
@@ -20,10 +19,11 @@ class FaqsController < ApplicationController
       @categoryId=params[:faq_category_id].to_i
 
       condition[:faq_category_id]=@categoryId
+      @title = FaqCategory.find_by(condition.slice(:enable).merge(id: @categoryId))&.title || @title
     end
 
     @faq_count = Faq.where(condition).count
-    @faqs = Faq.where(condition).order('id desc').page(params[:page]).per(10)
+    @faqs = Faq.where(condition).with_rich_text_content.order('id desc').page(params[:page]).per(10)
 
     respond_to do |format|
       format.html # _slide.html.erb
@@ -35,6 +35,8 @@ class FaqsController < ApplicationController
   # GET /faqs/1.json
   def show
     ensure_visible!(@faq)
+    @title = @faq.title
+    @meta_description = @faq.content.to_plain_text.squish.truncate(160) if @faq.content.present?
 
     condition={enable: true}
 
@@ -44,11 +46,13 @@ class FaqsController < ApplicationController
     condition[:faq_category_id]=@categoryId
 
     @faq_count = Faq.where(condition).count
-    @faqs = Faq.where(condition).order('id desc').page(params[:page]).per(10)
+    # 펼친 항목이 들어 있는 쪽을 보여준다
+    page = params[:page] || Faq.where(condition).where('id > ?', @faq.id).count / 10 + 1
+    @faqs = Faq.where(condition).with_rich_text_content.order('id desc').page(page).per(10)
 
     respond_to do |format|
       format.html # _slide.html.erb
-      format.json { render json: @faq.faq_content}
+      format.json { render json: @faq }
     end
   end
 

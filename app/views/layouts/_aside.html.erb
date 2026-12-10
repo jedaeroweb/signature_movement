@@ -5,7 +5,7 @@
         <article id="login_users">
           <p>
             <%= link_to edit_user_registration_path do %>
-              <span id="username"><%= current_user.name %></span>님 환영합니다.
+              <%= current_user.name %>님 환영합니다.
             <% end %>
           </p>
           <p id="logout_submit"><%= link_to t(:logout), destroy_user_session_path, :class => 'btn btn-secondary btn-block', :method => 'delete' %></p>

@@ -62,7 +62,11 @@ module ApplicationHelper
 
   # 피해신고, 칭찬 제목 위에 보여줄 분류 이름
   def post_tags(record)
-    categories = record.is_a?(Compliment) ? [record.bank, record.compliment_category] : [record.report_category]
+    categories = case record
+                 when Compliment then [record.bank, record.compliment_category]
+                 when Report then [record.report_category]
+                 else []
+                 end
     categories.compact.map(&:title)
   end
 end

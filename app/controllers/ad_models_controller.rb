@@ -12,7 +12,7 @@ class AdModelsController < ApplicationController
   # GET /notices
   # GET /notices.json
   def index
-    @ad_models = AdModel.where(enable: true).order('id desc').page(params[:page]).per(5)
+    @ad_models = AdModel.where(enable: true).order('id desc').page(params[:page]).per(12)
 
     respond_to do |format|
       format.html # index.html.erb
@@ -24,6 +24,7 @@ class AdModelsController < ApplicationController
   # GET /notices/1.json
   def show
     ensure_visible!(@ad_model)
+    @title = @ad_model.title
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @ad_model }
@@ -52,7 +53,7 @@ class AdModelsController < ApplicationController
     @ad_model.user_id=current_user.id
 
     if @ad_model.save
-      redirect_to ad_model_path(@ad_model), notice: '문의가 등록되었습니다.'
+      redirect_to ad_model_path(@ad_model), notice: '광고모델 제안이 등록되었습니다.'
     else
       render :new, status: :unprocessable_content
     end
@@ -85,7 +86,7 @@ class AdModelsController < ApplicationController
   def upvote
     respond_to do |format|
       if @ad_model.liked_by current_user
-        format.html { redirect_to model_path(@ad_model), :notice => t(:message_success_recommend)}
+        format.html { redirect_to ad_model_path(@ad_model), :notice => t(:message_success_recommend)}
         format.json { render :json => {'vote_up'=>@ad_model.cached_votes_up}}
       else
         format.html { render :action => "index" }
@@ -97,7 +98,7 @@ class AdModelsController < ApplicationController
   def downvote
     respond_to do |format|
       if @ad_model.downvote_from current_user
-        format.html { redirect_to model_path(@ad_model), :notice => t(:message_success_recommend)}
+        format.html { redirect_to ad_model_path(@ad_model), :notice => t(:message_success_recommend)}
         format.json { render :json => {'vote_up'=>@ad_model.cached_votes_down}}
       else
         format.html { render :action => "index" }

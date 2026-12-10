@@ -1,35 +1,34 @@
-<%= form_with model: ad_model, :html => { :class => 'col-12'}, data: { turbo_frame: "_top" } do |f| %>
-  <% if ad_model.errors.any? %>
-    <div id="error_explanation" class="alert alert-danger" role="alert">
-      <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-      <h2><%= pluralize(ad_model.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
-      <ul>
-        <% ad_model.errors.full_messages.each do |msg| %>
-          <li>
-            <%= msg %>
-          </li>
-        <% end %>
-      </ul>
+<section class="post-form sub_main">
+  <%= form_with(model: ad_model, local: true) do |form| %>
+    <%= render 'users/shared/error_messages', resource: ad_model %>
+    <div class="home-card">
+      <div class="model-picture" data-controller="picture">
+        <span>
+          <i class="material-icons" aria-hidden="true">add_a_photo</i>
+          <%= tag.img src: (ad_model.photo.medium_thumb.url if ad_model.photo?), alt: '', style: ('display:none' unless ad_model.photo?), data: { picture_target: 'image' } %>
+        </span>
+        <div>
+          <%= form.label :photo, :class => 'form-label' %>
+          <%= form.file_field :photo, :class => 'form-control', :required => !ad_model.photo?, :accept => 'image/png,image/jpeg,image/gif', :data => { :action => 'change->picture#preview' } %>
+          <%= form.hidden_field :photo_cache %>
+        </div>
+      </div>
+      <div>
+        <%= form.label :title, '모델 이름', :class => 'form-label' %>
+        <%= form.text_field :title, :class => 'form-control', :required => true, :maxlength => 60 %>
+      </div>
+      <div>
+        <%= form.label :description, :class => 'form-label' %>
+        <%= form.text_area :description, :class => 'form-control', :rows => 3, :required => true, :maxlength => 255, :placeholder => '왜 이 모델을 추천하나요?' %>
+      </div>
+      <div>
+        <%= form.label :content, :class => 'form-label' %>
+        <%= form.text_area :content, :class => 'form-control', :rows => 5, :required => true, :value => ad_model.content&.to_plain_text, :placeholder => '추천받은 모델이라면 뭐라고 할까요?' %>
+      </div>
+    </div>
+    <div class="post-form-actions">
+      <%= link_to (ad_model.persisted? ? '취소' : t(:link_list)), (ad_model.persisted? ? ad_model_path(ad_model) : ad_models_path), :class => 'btn btn-outline-secondary' %>
+      <%= form.submit '저장', :class => 'btn btn-primary' %>
     </div>
   <% end %>
-  <div class="form-group">
-    <%= f.label :title %><br/>
-    <%= f.text_field :title, :class => 'form-control', :required => 'required' %>
-  </div>
-  <div class="form-group">
-    <%= f.label :description %><br/>
-    <%= f.text_field :description, :class => 'form-control' %>
-  </div>
-  <div class="form-group">
-    <%= f.label :photo %><br/>
-    <%= f.file_field :photo %>
-    <%= f.hidden_field :photo_cache %>
-  </div>
-  <div class="form-group">
-    <%= f.label :content %><br/>
-    <%= f.text_area :content, :class => 'form-control', :rows => 5, :required => 'required' %>
-  </div>
-  <div class="d-grid gap-2 mt-3">
-    <%= f.submit :class => "btn btn-primary btn-block btn-lg" %>
-  </div>
-<% end %>
+</section>

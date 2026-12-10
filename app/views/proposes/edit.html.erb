@@ -1,7 +1,2 @@
-<div id="propose_edit" class="sub_main row">
-  <%= render 'form', propose: @propose %>
-  <div class="col-12">
-    <%= link_to t(:link_show), @propose %> |
-    <%= link_to t(:link_list), proposes_path %>
-  </div>
-</div>
+<% breadcrumb :propose, @propose %>
+<%= render 'form', propose: @propose %>

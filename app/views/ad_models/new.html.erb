@@ -1,4 +1,2 @@
-<section id="section_sl">
-	<%= render 'form', ad_model: @ad_model %>
-	<%= link_to t(:link_list), ad_models_path %>
-</section>
+<% breadcrumb :ad_models %>
+<%= render 'form', ad_model: @ad_model %>

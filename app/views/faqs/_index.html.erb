@@ -4,7 +4,7 @@
 		faq_all_class+=' active'
 	end
 %>
-<section id="faq_main">
+<section id="faq_main" class="sub_main">
 	<div class="row">
 		<%= render :partial => 'layouts/ad' %>
 	<nav class="col-12">
@@ -34,14 +34,16 @@
 		<dl id="faqList">
 			<% unless @faq_count.zero? %>
 			<% @faqs.each do |faq| %>
-			<dt <% if @faq %><% if @faq.id==faq.id %>class="on"<% end %><% end %> itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-				<%= link_to faq_path(faq),{:class=>'title',:itemprop=>'name'} do %>
-					<%=truncate(faq.title,:length => 80) %><span><i class="material-icons">add</i></span>
-					<% end %>
+			<% faq_open = @faq.present? && @faq.id==faq.id %>
+			<dt <% if faq_open %>class="on"<% end %>>
+				<%# 펼친 항목을 다시 누르면 목록으로 돌아가 접힘 %>
+				<%= link_to (faq_open ? faqs_path(faq_category_id: @categoryId, page: (@faqs.current_page if @faqs.current_page > 1)) : faq_path(faq)),{:class=>'title', 'aria-expanded'=>faq_open.to_s} do %>
+					<%=truncate(faq.title,:length => 80) %><span><i class="material-icons" aria-hidden="true"><%= faq_open ? 'remove' : 'add' %></i></span>
+				<% end %>
 			</dt>
 			<% if(@faq)%>
 			<% if(faq.id==@faq.id) %>
-					<dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><%=simple_format(@faq.content.to_s) %></dd>
+					<dd><%=simple_format(@faq.content.to_s) %></dd>
 			<% end %>
 			<% end %>
 
@@ -56,3 +58,8 @@
 	</div>
 	</div>
 </section>
+<% content_for :json_ld do %>
+	<script type="application/ld+json">
+		<%= raw(json_escape(JSON.pretty_generate(json_ld_for_faq_page(@faqs)))) %>
+	</script>
+<% end %>

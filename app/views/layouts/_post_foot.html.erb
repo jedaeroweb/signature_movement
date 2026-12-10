@@ -1,0 +1,15 @@
+<%# 상세 화면 하단: 좋아요와, 작성자·관리자용 수정/삭제
+    record: 글 %>
+<% votable = record.respond_to?(:cached_votes_up) %>
+<% editable = user_signed_in? && (record.user_id == current_user.id || admin_signed_in?) %>
+<% if votable || editable %>
+  <div class="post-foot">
+    <%= render 'layouts/vote', vote_model: record if votable %>
+    <% if editable %>
+      <div>
+        <%= link_to t(:link_edit), edit_polymorphic_path(record), :class => 'btn btn-sm btn-outline-primary' %>
+        <%= link_to t(:link_delete), polymorphic_path(record), :method => :delete, :data => { :confirm => t(:delete_confirm) }, :class => 'btn btn-sm btn-outline-danger' %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

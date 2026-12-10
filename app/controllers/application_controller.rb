@@ -109,7 +109,7 @@ class ApplicationController < ActionController::Base
 
     return true if controller_name == "tags"
 
-    filter_keys = %w[list_type locale tag tags search_type search keyword order blog_category_id per view tab page utf8]
+    filter_keys = %w[list_type faq_category_id locale tag tags search_type search keyword order blog_category_id per view tab page utf8]
 
     (params.keys.map(&:to_s) & filter_keys).any?
   end

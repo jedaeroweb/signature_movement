@@ -86,7 +86,8 @@ SignatureMovement::Application.routes.draw do
 
   resources :comments, only: [:create, :destroy]
 
-  resources :articles, :intro, :improve, :sitemap, :faqs, :faq_categories, :proposes, :notices, :galleries
+  resources :articles, :intro, :improve, :sitemap, :faq_categories, :proposes, :notices, :galleries
+  resources :faqs, only: [:index, :show]
   get 'sign', to: 'users#sign'
   get 'kbsmind', to: 'home#kbsmind'
   get 'feed', to: 'home#feed'

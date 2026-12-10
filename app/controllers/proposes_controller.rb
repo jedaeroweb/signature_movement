@@ -12,7 +12,7 @@ class ProposesController < ApplicationController
   # GET /proposes
   # GET /proposes.json
   def index
-    @proposes = Propose.where(enable: true).order('id desc').page(params[:page]).per(5)
+    @proposes = Propose.where(enable: true).includes(:user, :rich_text_content).order('id desc').page(params[:page]).per(10)
 
     respond_to do |format|
       format.html # index.html.erb

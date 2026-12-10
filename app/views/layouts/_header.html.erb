@@ -1,63 +1,46 @@
-<header>
+<%
+  menu = { 'reports' => [:report, reports_path], 'compliments' => [:compliment, compliments_path], 'faqs' => [:faq, faqs_path] }
+  propose_menu = { 'proposes' => [:propose, proposes_path], 'ad_models' => [:ad_model, ad_models_path], 'improve' => [:improve, new_improve_path] }
+  current = params[:controller]
+%>
+<header class="site-header">
   <div class="container">
-    <button type="button" id="mobile_menu" data-bs-toggle="offcanvas" data-bs-target="#side_nav" aria-controls="side_nav" aria-label="메뉴 열기"><i class="material-icons" aria-hidden="true">view_headline</i></button>
-    <% unless current_page? root_path %>
-      <div id="top_menu" class="row">
-        <div class="col-12">
+    <h1><%= link_to t(:home_title), root_path %></h1>
+    <button type="button" id="mobile_menu" class="d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side_nav" aria-controls="side_nav" aria-label="메뉴 열기"><i class="material-icons" aria-hidden="true">menu</i></button>
+
+    <%# 넓은 화면에서는 헤더 안에, 좁은 화면에서는 옆에서 열리는 창으로 나온다 %>
+    <div id="side_nav" class="offcanvas-lg offcanvas-end" tabindex="-1" aria-label="메뉴">
+      <div class="offcanvas-header">
+        <strong>메뉴</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#side_nav" aria-label="닫기"></button>
+      </div>
+      <div class="offcanvas-body">
+        <nav id="main-menu" aria-label="주 메뉴">
           <ul>
-            <% if user_signed_in? %>
-              <li>
-                <%= link_to edit_user_registration_path do %>
-                  <span id="username"><%= current_user.name %></span>님 환영합니다.
-                <% end %>
-              </li>
-              <li><%= link_to t(:logout), destroy_user_session_path, {method: 'delete' } %></li>
-            <% else %>
-              <li><%= link_to t(:login), new_user_session_path %></li>
+            <% menu.each do |controller, (model, path)| %>
+              <li class="<%= 'active' if current == controller %>"><%= link_to t(model, scope: [:activerecord, :models]), path, 'aria-current': ('page' if current == controller) %></li>
             <% end %>
+            <li class="dropdown <%= 'active' if propose_menu.key?(current) %>">
+              <button type="button" class="dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"><%= t(:menu_propose) %></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <% propose_menu.each do |controller, (model, path)| %>
+                  <li class="<%= 'active' if current == controller %>"><%= link_to t(model, scope: [:activerecord, :models]), path, 'aria-current': ('page' if current == controller) %></li>
+                <% end %>
+              </ul>
+            </li>
           </ul>
+        </nav>
+        <div class="site-account">
+          <% if user_signed_in? %>
+            <%= link_to edit_user_registration_path, :title => '회원정보 수정' do %><span id="username"><%= current_user.name %></span>님<% end %>
+            <%= link_to t(:logout), destroy_user_session_path, :method => 'delete', :class => 'btn btn-sm btn-outline-secondary' %>
+          <% else %>
+            <%= link_to '비밀번호 찾기', new_user_password_path, :class => 'd-lg-none' %>
+            <%= link_to t(:login), new_user_session_path, :class => 'btn btn-sm btn-outline-primary' %>
+            <%= link_to '서명하기', new_user_registration_path, :class => 'btn btn-sm btn-primary' %>
+          <% end %>
         </div>
       </div>
-    <% end %>
-    <div class="row">
-        <h1 class="col-12 col-md-5"><%= link_to t(:home_title), root_path %></h1>
-      <nav id="main-menu" class="col-12 col-md-7">
-        <ul class="nav nav-pills">
-          <li
-          <% if params[:controller] == 'reports' %>class="active"
-          <% end %>><%= link_to reports_path do %><%= t(:report, scope: [:activerecord, :models]) %>
-            <% end %></li>
-          <li
-          <% if params[:controller] == 'compliments' %>class="active"
-          <% end %>><%= link_to compliments_path do %><%= t(:compliment, scope: [:activerecord, :models]) %>
-            <% end %></li>
-          <li
-          <% if params[:controller] == 'faqs' %>class="active"
-          <% end %>><%= link_to faqs_path do %><%= t(:faq, scope: [:activerecord, :models]) %>
-            <% end %></li>
-          <li class="dropdown
-            <% if params[:controller] == 'proposes' || params[:controller] == 'ad_models' || params[:controller] == 'improve' %> active
-            <% end %>">
-            <%= link_to '#', { class: 'dropdown-toggle',role:"button",'data-bs-toggle': "dropdown",'aria-expanded':"false"} do %>
-              <%= t(:menu_propose) %>
-            <% end %>
-            <ul class="dropdown-menu">
-              <li
-              <% if params[:controller] == 'proposes' %>class="active"
-              <% end %>><%= link_to proposes_path do %><%= t(:propose, scope: [:activerecord, :models]) %>
-                <% end %></li>
-              <li
-              <% if params[:controller] == 'ad_models' %>class="active"
-              <% end %>><%= link_to ad_models_path do %><%= t(:ad_model, scope: [:activerecord, :models]) %>
-                <% end %></li>
-              <li
-              <% if params[:controller] == 'improve' %>class="active"
-              <% end %>><%= link_to new_improve_path do %><%= t(:improve, scope: [:activerecord, :models]) %>
-                <% end %></li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
     </div>
   </div>
 </header>

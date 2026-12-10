@@ -1,0 +1,20 @@
+<%# 회원 사진 고르기. 서명하기와 회원정보 수정에서 함께 쓴다 %>
+<%= f.fields_for :user_pictures, (resource.user_pictures.presence || UserPicture.new) do |pp| %>
+  <% has_picture = pp.object.persisted? && pp.object.picture? %>
+  <div class="account-picture" data-controller="picture">
+    <span class="signature-photo">
+      <i class="material-icons" aria-hidden="true">person</i>
+      <%= tag.img src: (pp.object.picture.small_thumb.url if has_picture), alt: '', style: ('display:none' unless has_picture), data: { picture_target: 'image' } %>
+    </span>
+    <div>
+      <%= pp.label :picture, User.human_attribute_name(:photo), :class => 'form-label' %>
+      <%= pp.file_field :picture, :class => 'form-control', :accept => 'image/png,image/jpeg,image/gif', :data => { :action => 'change->picture#preview', :user_form_target => 'photo' } %>
+      <% if has_picture %>
+        <div class="form-check mt-2">
+          <%= pp.check_box :_destroy, :class => 'form-check-input', :data => { :action => 'change->picture#toggleDelete' } %>
+          <%= pp.label :_destroy, '사진 삭제', :class => 'form-check-label' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

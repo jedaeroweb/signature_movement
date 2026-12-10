@@ -67,5 +67,18 @@
 
     // Initialize on Turbo Drive load
     document.addEventListener('turbo:load', initializeTheme)
+
+    // 메뉴를 연 채로 이동했다가 뒤로 왔을 때 열린 모습이 남지 않도록 닫은 상태로 저장
+    document.addEventListener('turbo:before-cache', () => {
+        document.querySelectorAll('#side_nav, #main-menu .show').forEach(element => {
+            element.classList.remove('show', 'showing', 'hiding')
+        })
+        document.querySelectorAll('#main-menu [aria-expanded]').forEach(button => {
+            button.setAttribute('aria-expanded', 'false')
+        })
+        document.querySelectorAll('.offcanvas-backdrop').forEach(element => element.remove())
+        document.body.style.removeProperty('overflow')
+        document.body.style.removeProperty('padding-right')
+    })
 })()
 

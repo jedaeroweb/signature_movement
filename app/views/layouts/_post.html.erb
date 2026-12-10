@@ -1,5 +1,5 @@
-<%# 피해신고, 칭찬 상세 공통 틀
-    record: 글 %>
+<%# 피해신고, 칭찬, 제안 상세 공통 틀
+    record: 글, new_comment: 새 댓글 (댓글이 없는 게시판은 생략) %>
 <section class="post-detail sub_main">
   <article class="home-card" itemscope itemtype="http://schema.org/Article">
     <div class="post-head">
@@ -15,18 +15,12 @@
 
     <div class="post-body" itemprop="text"><%= rich_content(record.content) %></div>
 
-    <div class="post-foot">
-      <%= render 'layouts/vote', vote_model: record %>
-      <% if user_signed_in? && (record.user_id == current_user.id || admin_signed_in?) %>
-        <div>
-          <%= link_to t(:link_edit), edit_polymorphic_path(record), :class => 'btn btn-sm btn-outline-primary' %>
-          <%= link_to t(:link_delete), polymorphic_path(record), :method => :delete, :data => { :confirm => t(:delete_confirm) }, :class => 'btn btn-sm btn-outline-danger' %>
-        </div>
-      <% end %>
-    </div>
+    <%= render 'layouts/post_foot', record: record %>
   </article>
 
-  <%= render partial: "comments/templete", locals: {commentable: record, new_comment: new_comment} %>
+  <% if local_assigns[:new_comment] %>
+    <%= render partial: "comments/templete", locals: {commentable: record, new_comment: new_comment} %>
+  <% end %>
 
   <%= link_to t(:link_list), polymorphic_path(record.class), :class => 'btn btn-secondary' %>
 </section>

@@ -1,6 +1,7 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   layout :layout
   before_action -> { @title = @controller_name = '회원정보 수정' }, only: [:edit, :update]
+  before_action -> { @title = @controller_name = t(:sign) }, only: [:new, :create]
 
   def index
     @users = User.order('id desc').page(params[:page]).per(10)
@@ -75,11 +76,11 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
 
-  # 로그인한 회원이 쓰는 화면은 사이트 메뉴가 있는 레이아웃을 사용
+  # 서명하기와 회원정보 수정은 사이트 메뉴가 있는 레이아웃을 사용
   def layout
     if params[:no_layout].present?
       false
-    elsif %w[edit update].include?(action_name)
+    elsif %w[new create edit update].include?(action_name)
       'application'
     else
       'user'

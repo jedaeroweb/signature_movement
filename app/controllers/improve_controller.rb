@@ -18,7 +18,7 @@ class ImproveController < ApplicationController
     @improve = Improve.where(enable: true)
 
     respond_to do |format|
-      format.html # index.html.erb
+      format.html { redirect_to new_improve_path } # 공개 목록은 없음
       format.json { render json: @improve }
     end
   end
