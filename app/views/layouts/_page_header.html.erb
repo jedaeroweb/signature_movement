@@ -1,7 +1,9 @@
+<%# 글 상세는 글 제목이 h1이므로 게시판 이름은 p로 둔다 %>
+<% heading = action_name == 'show' && %w[reports compliments proposes ad_models notices users].include?(controller_name) ? :p : :h1 %>
 <div class="row">
 	<div class="col-12 mt-3 mt-lg-4 mt-xl-5">
-		<div class="page-header" itemscope itemtype="http://schema.org/WebPage">
-			<h1 itemprop="mainContentOfPage" itemscope itemtype="http://schema.org/WebPageElement"><span itemprop="headline"><%=@controller_name %></span></h1>
+		<div class="page-header">
+			<%= content_tag heading, @controller_name, :class => 'h1' %>
 			<%= breadcrumbs :semantic=>true, style: :bootstrap %>
 		</div>
 	</div>

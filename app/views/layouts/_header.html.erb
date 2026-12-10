@@ -2,10 +2,12 @@
   menu = { 'reports' => [:report, reports_path], 'compliments' => [:compliment, compliments_path], 'faqs' => [:faq, faqs_path] }
   propose_menu = { 'proposes' => [:propose, proposes_path], 'ad_models' => [:ad_model, ad_models_path], 'improve' => [:improve, new_improve_path] }
   current = params[:controller]
+  # 화면마다 h1은 하나만 둔다. 본문에 h1이 없는 화면에서만 사이트 이름이 h1이 된다
+  name_tag = controller_name == 'sessions' || (current == 'home' && action_name == 'index' && user_signed_in?) ? :h1 : :p
 %>
 <header class="site-header">
   <div class="container">
-    <h1><%= link_to t(:home_title), root_path %></h1>
+    <%= content_tag name_tag, link_to(t(:home_title), root_path), :class => 'site-name' %>
     <button type="button" id="mobile_menu" class="d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side_nav" aria-controls="side_nav" aria-label="메뉴 열기"><i class="material-icons" aria-hidden="true">menu</i></button>
 
     <%# 넓은 화면에서는 헤더 안에, 좁은 화면에서는 옆에서 열리는 창으로 나온다 %>

@@ -4,6 +4,7 @@ class Users::PasswordsController < Devise::PasswordsController
   def initialize(*params)
     super(*params)
     @controller_name = t(:login)
+    @title = '비밀번호 찾기'
   end
 
   protected

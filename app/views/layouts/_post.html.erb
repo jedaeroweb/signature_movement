@@ -6,7 +6,7 @@
       <% post_tags(record).each do |tag_name| %>
         <span class="post-tag"><%= tag_name %></span>
       <% end %>
-      <h2 itemprop="headline"><%= record.title %></h2>
+      <h1 itemprop="headline"><%= record.title %></h1>
       <p>
         <% if record.user %><%= link_to record.user.name, user_path(record.user), :itemprop => 'author' %><% else %><span><%= author_name(record) %></span><% end %>
         <time datetime="<%= record.created_at.to_date.iso8601 %>" itemprop="datePublished"><%= record.created_at.strftime('%Y.%m.%d') %></time>

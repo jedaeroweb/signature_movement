@@ -21,7 +21,8 @@ class ComplimentsController < ApplicationController
   def show
     ensure_visible!(@compliment)
     @title=@compliment.title
-    @meta_description=@compliment.content.to_s
+    @meta_description=@compliment.content
+    @meta_type='article'
     @comment  = Comment.build_from(@compliment, current_user, "")
   end
 

@@ -18,7 +18,7 @@
       <%= render :partial => 'layouts/aside' %>
       <% unless user_signed_in? %>
         <div class="home-hero">
-          <h2><%= raw t(:home_main_title) %></h2>
+          <h1><%= raw t(:home_main_title) %></h1>
           <p><%= raw t(:home_main_description) %></p>
           <div class="home-hero-actions">
             <%= link_to t(:sign), new_user_registration_path, :class => 'btn btn-primary btn-lg' %>

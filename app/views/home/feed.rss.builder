@@ -1,70 +1,23 @@
 xml.instruct! :xml, :version => "1.0"
-xml.rss :version => "2.0" do
+xml.rss :version => "2.0", "xmlns:atom" => "http://www.w3.org/2005/Atom", "xmlns:dc" => "http://purl.org/dc/elements/1.1/" do
   xml.channel do
-    xml.title @application_name
-    xml.author 'Sleeping-Lion'
-    xml.description @meta_description
+    xml.title t(:application_name)
+    xml.description t(:meta_description)
     xml.link t(:site_full_url)
     xml.language I18n.locale.to_s
+    xml.tag! "atom:link", :href => "#{t(:site_full_url)}/feed?format=rss", :rel => "self", :type => "application/rss+xml"
 
-    for user in @users
+    (@reports + @compliments + @users).sort_by(&:created_at).reverse.each do |record|
+      url = absolute_site_url(polymorphic_path(record))
+
       xml.item do
-        if user.name
-          xml.title user.name
-        else
-          xml.title ''
-        end
-        xml.author 'SleepingLion'
-        xml.pubDate user.created_at.strftime("%a, %d %b %Y %H:%M:%S %z")
-        xml.link t(:site_full_url)+ '/users/' + user.id.to_s
-        xml.guid user.id
-
-        if user.description
-          text = user.description
-          # if you like, do something with your content text here e.g. insert image tags.
-          # Optional. I'm doing this on my website.
-          xml.description "<p>" + text + "</p>"
-        end
+        xml.title record.is_a?(User) ? "#{record.name}님의 서명" : record.title
+        xml.link url
+        xml.guid url
+        xml.pubDate record.created_at.rfc822
+        xml.tag! "dc:creator", record.is_a?(User) ? record.name : author_name(record)
+        xml.description seo_text(record.is_a?(User) ? record.description : record.content, 1000)
       end
     end
-
-    for article in @reports
-      xml.item do
-        if article.title
-          xml.title article.title
-        else
-          xml.title ''
-        end
-        xml.author 'SleepingLion'
-        xml.pubDate article.created_at.strftime("%a, %d %b %Y %H:%M:%S %z")
-        xml.link t(:site_full_url)+ '/reports/' + article.id.to_s
-        xml.guid article.id
-
-        text = article.content.to_plain_text
-		# if you like, do something with your content text here e.g. insert image tags.
-		# Optional. I'm doing this on my website.
-        xml.description "<p>" + text + "</p>"
-      end
-    end
-
-    for article in @compliments
-      xml.item do
-        if article.title
-          xml.title article.title
-        else
-          xml.title ''
-        end
-        xml.author 'SleepingLion'
-        xml.pubDate article.created_at.strftime("%a, %d %b %Y %H:%M:%S %z")
-        xml.link t(:site_full_url)+ '/compliments/' + article.id.to_s
-        xml.guid article.id
-
-        text = article.content.to_plain_text
-		# if you like, do something with your content text here e.g. insert image tags.
-		# Optional. I'm doing this on my website.
-        xml.description "<p>" + text + "</p>"
-      end
-    end
-
   end
 end

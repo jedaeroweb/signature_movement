@@ -1,7 +1,5 @@
 class HomeController < ApplicationController
   def index
-    set_meta_tags canonical: root_url
-
     signed_users = User.where(enable: true).where.not(description: nil)
     @user_count = signed_users.count
 
@@ -34,12 +32,12 @@ class HomeController < ApplicationController
   end
 
   def privacy
-
+    @title = @controller_name = '개인정보처리방침'
   end
 
   def feed
-    @reports = Report.where(:enable=>true).order(id: :desc).limit(50)
-    @compliments = Compliment.where(:enable=>true).order(id: :desc).limit(50)
+    @reports = Report.where(:enable=>true).includes(:user, :rich_text_content).order(id: :desc).limit(50)
+    @compliments = Compliment.where(:enable=>true).includes(:user, :rich_text_content).order(id: :desc).limit(50)
     @users = User.where(:enable=>true).order(id: :desc).limit(50)
     respond_to do |format|
       format.rss { render :layout => false }

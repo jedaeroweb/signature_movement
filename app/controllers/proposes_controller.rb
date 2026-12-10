@@ -25,6 +25,8 @@ class ProposesController < ApplicationController
   def show
     ensure_visible!(@propose)
     @title=@propose.title
+    @meta_description=@propose.content
+    @meta_type='article'
 
     respond_to do |format|
       format.html # show.html.erb

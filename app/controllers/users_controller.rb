@@ -8,6 +8,7 @@ class UsersController < ApplicationController
     @category=t(:menu_user)
     @sub_menu=t(:submenu_user)
     @controller_name=t('activerecord.models.user')
+    @title=@controller_name
     @script='application'
   end
 
@@ -99,7 +100,8 @@ class UsersController < ApplicationController
 
     respond_to do |format|
       format.html # index.html.erb
-      format.json { render :json => @users }
+      # 이메일 등 개인정보가 나가지 않도록 공개 항목만 내보낸다
+      format.json { render :json => @users.as_json(only: [:id, :name, :description, :created_at]) }
     end
   end
 
@@ -109,7 +111,9 @@ class UsersController < ApplicationController
     @user= User.find(params[:id])
     ensure_visible!(@user) unless @user == current_user
 
-    @title=@user.name
+    @title="#{@user.name}님의 서명"
+    @meta_description=@user.description
+    @meta_image=@user.user_pictures.find(&:picture?)&.picture&.medium_thumb&.url
     @comment  = Comment.build_from(@user, current_user, "")
 
     respond_to do |format|

@@ -26,7 +26,8 @@ class ReportsController < ApplicationController
   def show
     ensure_visible!(@report)
     @title=@report.title
-    @meta_description=@report.content.to_s
+    @meta_description=@report.content
+    @meta_type='article'
     @comment  = Comment.build_from(@report, current_user, "")
   end
 

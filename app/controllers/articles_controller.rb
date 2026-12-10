@@ -24,7 +24,7 @@ class ArticlesController < ApplicationController
   def show
     ensure_visible!(@article)
     respond_to do |format|
-      format.html # show.html.erb
+      format.html { redirect_to articles_path, status: :moved_permanently } # 상세 화면은 없음
       format.json { render json: @article }
     end
   end

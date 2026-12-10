@@ -19,6 +19,9 @@ class NoticesController < ApplicationController
   # GET /notices/1.json
   def show
     ensure_visible!(@notice)
+    @title = @notice.title
+    @meta_description = @notice.content
+    @meta_type = 'article'
   end
 
   # GET /notices/new

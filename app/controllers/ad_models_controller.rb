@@ -25,6 +25,9 @@ class AdModelsController < ApplicationController
   def show
     ensure_visible!(@ad_model)
     @title = @ad_model.title
+    @meta_description = @ad_model.description
+    @meta_image = @ad_model.photo.large_thumb.url
+    @meta_type = 'article'
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @ad_model }

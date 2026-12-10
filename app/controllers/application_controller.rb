@@ -8,17 +8,16 @@ class ApplicationController < ActionController::Base
 
 
   def default_meta_tags
-    meta_title       = @title.presence || t(:default_title)
-    meta_description = @meta_description.presence || t(:meta_description)
-    meta_image       = @meta_image.presence || t(:meta_image)
-    canonical        = @meta_url.presence || canonical_url_for_current_page
-    og_title         = @og_title.presence || meta_title
-    og_type          = @meta_type.presence || 'website'
+    title       = @title.presence || t(:default_title)
+    title       = "#{title} (#{params[:page].to_i}페이지)" if params[:page].to_i > 1
+    description = seo_text(@meta_description).presence || t(controller_name, scope: :meta_descriptions, default: t(:meta_description))
+    image       = absolute_site_url(@meta_image.presence || t(:meta_image))
+    canonical   = canonical_url_for_current_page
 
     {
       site: t(:application_name),
-      title: meta_title,
-      description: meta_description,
+      title: title,
+      description: description,
       separator: t(:title_separator),
       reverse: true,
       canonical: canonical,
@@ -26,19 +25,19 @@ class ApplicationController < ActionController::Base
       follow: true,
       viewport: 'width=device-width, initial-scale=1',
       og: {
-        title: og_title,
-        description: meta_description,
+        title: title,
+        description: description,
         url: canonical,
-        image: meta_image,
-        type: og_type,
+        image: image,
+        type: @meta_type.presence || 'website',
         site_name: t(:application_name),
-        locale: I18n.locale.to_s
+        locale: 'ko_KR'
       },
       twitter: {
-        card: 'summary_large_image',
-        title: og_title,
-        description: meta_description,
-        image: meta_image
+        card: @meta_image.present? ? 'summary' : 'summary_large_image',
+        title: title,
+        description: description,
+        image: image
       }
     }
   end
@@ -100,19 +99,29 @@ class ApplicationController < ActionController::Base
     redirect_to uri.to_s, status: :moved_permanently
   end
 
-  # 공통 noindex 규칙
-  # 필요하면 각 컨트롤러에서 override 가능
+  # 검색 결과에 나올 필요가 없는 화면
+  # 목록의 2페이지부터도 검색엔진이 예전 글을 찾아가는 길이므로 막지 않는다
   def seo_noindex?
-    return true if params[:no_layout].present?
-    return true if params[:sort].present?
-    return true if params[:q].present?
+    return true if %w[sessions passwords confirmations unlocks].include?(controller_name)
+    return true if %w[edit update sign new_comment kbsmind privacy].include?(action_name)
+    return true if action_name == 'new' && !%w[registrations improve].include?(controller_name)
+    return true if controller_name == 'improve' && action_name == 'show'
 
-    return true if controller_name == "tags"
+    filter_keys = %w[no_layout no_nav popup sort q list_type faq_category_id locale tag tags search_type search keyword order per per_page view user_id flag login_id cell_phone market start_date]
 
-    filter_keys = %w[list_type faq_category_id locale tag tags search_type search keyword order blog_category_id per view tab page utf8]
-
-    (params.keys.map(&:to_s) & filter_keys).any?
+    (request.query_parameters.keys & filter_keys).any?
   end
+
+  # 태그를 뺀 한 줄 설명
+  def seo_text(value, length = 155)
+    text = value.respond_to?(:to_plain_text) ? value.to_plain_text : Nokogiri::HTML5.fragment(value.to_s).text
+    text.squish.truncate(length)
+  end
+
+  def absolute_site_url(url)
+    url.to_s.match?(%r{\Ahttps?://}) ? url.to_s : "#{t(:site_full_url)}#{url}"
+  end
+  helper_method :seo_text, :absolute_site_url
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up) { |u| u.permit(:email, :password, :password_confirmation, :remember_me, user_pictures_attributes: [:id, :picture, :_destroy]).except(:roles_admin__attributes) }
@@ -153,6 +162,7 @@ class ApplicationController < ActionController::Base
   helper_method :admin_signed_in?, :current_admin
 
 
+  # 여러 도메인으로 열려도 대표 주소 하나로 모은다
   # canonical에는 locale(비기본 언어만) + page(2 이상만)만 허용
   # 나머지 sort/filter/q 등은 제거
   def canonical_url_for_current_page
@@ -166,7 +176,7 @@ class ApplicationController < ActionController::Base
       allowed[:locale] = locale
     end
 
-    uri = URI.parse(request.base_url + request.path)
+    uri = URI.parse(t(:site_full_url) + request.path)
     uri.query = allowed.to_query.presence
     uri.to_s
   end

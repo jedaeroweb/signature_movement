@@ -7,18 +7,18 @@
       <% end %>
       <div>
         <div class="post-head">
-          <h2><%= @ad_model.title %></h2>
+          <h1><%= @ad_model.title %></h1>
           <p>
             <% if @ad_model.user %><%= link_to @ad_model.user.name, user_path(@ad_model.user) %><% else %><span><%= author_name(@ad_model) %></span><% end %>
             <time datetime="<%= @ad_model.created_at.to_date.iso8601 %>"><%= @ad_model.created_at.strftime('%Y.%m.%d') %></time>
           </p>
         </div>
-        <h3><%= AdModel.human_attribute_name(:description) %></h3>
+        <h2><%= AdModel.human_attribute_name(:description) %></h2>
         <%= simple_format(h(@ad_model.description)) %>
       </div>
     </div>
 
-    <h3><%= AdModel.human_attribute_name(:content) %></h3>
+    <h2><%= AdModel.human_attribute_name(:content) %></h2>
     <div class="model-comment"><%= rich_content(@ad_model.content) %></div>
 
     <%= render 'layouts/post_foot', record: @ad_model %>

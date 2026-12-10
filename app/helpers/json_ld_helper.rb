@@ -38,16 +38,12 @@ module JsonLdHelper
              {
                "@context": "https://schema.org",
                "@type": "WebSite",
-               "url": root_url,
-               "name": options[:name] || Rails.application.class.module_parent_name,
-               "description":  I18n.t(:meta_description, default: "jedaeroweb.co.kr's good site"),
-               "publisher": {
-                 "@type": "Organization",
-                 "name":  options[:org_name] || 'Jedaeroweb',
-                 "logo": {
-                   "@type": "ImageObject",
-                 }
-               }
+               "url": "#{t(:site_full_url)}/",
+               "name": options[:name] || t(:application_name),
+               "alternateName": t(:home_title),
+               "inLanguage": "ko",
+               "description": t(:meta_description),
+               "publisher": json_ld_publisher
              }
            end
 
@@ -132,47 +128,39 @@ module JsonLdHelper
   end
 
 
-  def json_ld_for_article(record)
+  def json_ld_publisher
+    {
+      "@type": "Organization",
+      "name": t(:application_name),
+      "url": "#{t(:site_full_url)}/",
+      "logo": { "@type": "ImageObject", "url": absolute_site_url('/apple-touch-icon.png') }
+    }
+  end
+
+  def json_ld_for_article(record, type: 'Article')
+    url = absolute_site_url(polymorphic_path(record))
+    author = { "@type": "Person", "name": author_name(record) }
+    author[:url] = absolute_site_url(user_path(record.user)) if record.user
+
     {
       "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": record.try(:title) || record.try(:name),
-      "description": truncate(strip_tags(record.try(:content) || ""), length: 150),
-      "author": {
-        "@type": "Person",
-        "name": record.try(:user)&.try(:name)
-      },
+      "@type": type,
+      "headline": record.title,
+      "description": seo_text(record.try(:description).presence || record.content),
+      "image": absolute_site_url(record.try(:photo)&.large_thumb&.url || t(:meta_image)),
+      "author": author,
+      "publisher": json_ld_publisher,
+      "inLanguage": "ko",
       "datePublished": record.created_at.iso8601,
       "dateModified": record.updated_at.iso8601,
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": polymorphic_url(record)   # <- 여기서 자동 처리
-      }
+      "url": url,
+      "mainEntityOfPage": { "@type": "WebPage", "@id": url }
     }
   end
 
   # 공지사항 단일 NewsArticle JSON-LD
   def json_ld_for_notice(notice)
-    {
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "headline": notice.title,
-      "datePublished": notice.created_at.iso8601,
-      "dateModified": notice.updated_at.iso8601,
-      "author": {
-        "@type": "Person",
-        "name": notice.user&.name.presence || "관리자"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MySite",
-        "logo": {
-          "@type": "ImageObject",
-        }
-      },
-      "url": notice_url(notice),
-      "description": notice.content.to_plain_text
-    }
+    json_ld_for_article(notice, type: 'NewsArticle')
   end
 
   # 공지사항 리스트 JSON-LD (ItemList)
@@ -184,7 +172,7 @@ module JsonLdHelper
         {
           "@type": "ListItem",
           "position": idx,
-          "url": notice_url(notice),
+          "url": absolute_site_url(notice_path(notice)),
           "name": notice.title
         }
       end

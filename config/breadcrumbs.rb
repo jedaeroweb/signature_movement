@@ -76,3 +76,7 @@ crumb :notice do |notice|
   link notice.title, notice_path(notice)
   parent :notices
 end
+
+crumb :articles do
+  link t('activerecord.models.article'), articles_path
+end

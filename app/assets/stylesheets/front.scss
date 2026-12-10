@@ -192,7 +192,7 @@ body:not(#special-page) {
   border-bottom: 1px solid var(--bs-border-color);
 }
 
-.page-header h2, .page-header h1 {
+.page-header h2, .page-header .h1 {
   float: left;
   margin: 0.5rem 0;
   padding: 0;
@@ -293,9 +293,9 @@ body:not(#special-page) {
 
   > .container {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
 
-  h1 {flex:none;margin:0;font-size:1.6rem;font-weight:bold;letter-spacing:-.02em;white-space:nowrap}
-  h1 a {color:var(--bs-body-color);text-decoration:none}
-  h1 a:hover {color:var(--bs-primary)}
+  .site-name {flex:none;margin:0;font-size:1.6rem;line-height:1.2;font-weight:bold;letter-spacing:-.02em;white-space:nowrap}
+  .site-name a {color:var(--bs-body-color);text-decoration:none}
+  .site-name a:hover {color:var(--bs-primary)}
 
   nav ul {margin:0;padding:0;list-style:none}
   nav a, nav button {
@@ -336,7 +336,7 @@ body:not(#special-page) {
 @include media-breakpoint-down(lg) {
   .site-header {
     > .container {min-height:3.5rem}
-    h1 {font-size:1.35rem}
+    .site-name {font-size:1.35rem}
     .offcanvas-lg {--bs-offcanvas-width:min(85%, 340px)}
     .offcanvas-header {border-bottom:1px solid var(--bs-border-color)}
     .offcanvas-body {display:flex;flex-direction:column;padding:0}
@@ -732,7 +732,7 @@ table td.sl_registered_date {
   background: var(--bs-secondary-bg)
 }
 
-.sl_content_header h3 {
+.sl_content_header h1 {
   float: left;
   margin: 0 0 0 20px;
   padding: 0
@@ -791,7 +791,7 @@ table td.sl_registered_date {
   background:#1f3350;
   color:#fff;
 
-  h2 {margin:0 0 .5rem;font-size:2rem;font-weight:bold;line-height:1.35;word-break:keep-all}
+  h1 {margin:0 0 .5rem;font-size:2rem;font-weight:bold;line-height:1.35;word-break:keep-all}
   p {margin:0 0 1.5rem;font-size:1.1rem;color:#e6ecf5;word-break:keep-all}
 }
 
@@ -879,7 +879,7 @@ table td.sl_registered_date {
 
   .signature-detail-head {
     display:flex;float:none;align-items:center;gap:1.25rem;height:auto;padding:0;border:0;background:none;
-    h2 {margin:0;font-size:1.5rem;font-weight:bold;overflow-wrap:anywhere}
+    h1 {margin:0;font-size:1.5rem;font-weight:bold;overflow-wrap:anywhere}
     time {font-size:.9rem;color:var(--bs-secondary-color)}
   }
   .signature-photo {width:88px;height:88px}
@@ -936,7 +936,7 @@ table td.sl_registered_date {
 
 .post-head {
   padding-bottom:1.25rem;border-bottom:1px solid var(--bs-border-color-translucent);
-  h2 {margin:0 0 .5rem;font-size:1.6rem;font-weight:bold;line-height:1.4;overflow-wrap:anywhere}
+  h1 {margin:0 0 .5rem;font-size:1.6rem;font-weight:bold;line-height:1.4;overflow-wrap:anywhere}
   p {display:flex;gap:.75rem;margin:0;font-size:.95rem}
   time {color:var(--bs-secondary-color)}
 }
@@ -971,7 +971,7 @@ table td.sl_registered_date {
   .post-head {margin-bottom:1.25rem}
 }
 
-.model-profile h3, .model-profile + h3 {margin:0 0 .5rem;font-size:1rem;font-weight:bold;color:var(--bs-secondary-color)}
+.model-profile h2, .model-profile + h2 {margin:0 0 .5rem;font-size:1rem;font-weight:bold;color:var(--bs-secondary-color)}
 .model-comment {
   padding:1.25rem 1.5rem;border-left:4px solid var(--bs-primary);border-radius:.25rem;background:var(--bs-tertiary-bg);
   line-height:1.8;overflow-wrap:anywhere;
@@ -1212,7 +1212,7 @@ table td.sl_registered_date {
   .account-leave {flex-direction:column;align-items:flex-start;gap:1rem}
   .home-tabs .nav-item {flex:1}
   .home-tabs .nav-link {padding:.7rem .5rem;text-align:center}
-  .home-hero h2 {font-size:1.5rem}
+  .home-hero h1 {font-size:1.5rem}
   .home-hero-actions span {width:100%;margin-left:0}
   .home-list {padding:.25rem 1rem}
   .home-list .home-author {display:none}
@@ -1341,7 +1341,7 @@ table td.sl_registered_date {
   #faqList dt.on {margin-bottom:0;border-bottom:none;border-right:1px solid var(--bs-border-color)}
   #faqList dt.on a.title {background:#495057;color:#fff;font-weight:bold;box-shadow:inset 4px 0 0 var(--bs-primary)}
   #faqList dd {border:1px solid var(--bs-border-color);border-top:none;border-left:none;box-shadow:inset 4px 0 0 var(--bs-primary)}
-  .page-header h1, .page-header h2 {color: var(--bs-body-color)}
+  .page-header .h1, .page-header h2 {color: var(--bs-body-color)}
   header,.jumbotron,.media,.home-card,.card-body,aside article,#faqList dt:not(.on) a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd {background-color:var(--bs-secondary-bg)}
 }
 

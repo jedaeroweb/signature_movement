@@ -11,7 +11,7 @@
         <span class="signature-photo material-icons" aria-hidden="true">person</span>
       <% end %>
       <div>
-        <h2 itemprop="name"><%= @user.name %></h2>
+        <h1 itemprop="name"><%= @user.name %></h1>
         <time datetime="<%= @user.created_at.to_date.iso8601 %>"><%= @user.created_at.strftime('%Y.%m.%d') %> 서명</time>
       </div>
     </header>
