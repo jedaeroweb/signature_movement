@@ -84,9 +84,15 @@ SignatureMovement::Application.routes.draw do
     end
   end
 
+  resources :proposes do
+    member do
+      put 'like', to: 'proposes#upvote'
+    end
+  end
+
   resources :comments, only: [:create, :destroy]
 
-  resources :articles, :intro, :improve, :sitemap, :faq_categories, :proposes, :notices, :galleries
+  resources :articles, :intro, :improve, :sitemap, :faq_categories, :notices, :galleries
   resources :faqs, only: [:index, :show]
   get 'sign', to: 'users#sign'
   get 'kbsmind', to: 'home#kbsmind'

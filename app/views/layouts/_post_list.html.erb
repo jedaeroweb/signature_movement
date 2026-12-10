@@ -1,5 +1,5 @@
 <%# 피해신고, 칭찬, 제안 목록 공통 틀
-    records: 페이지 처리된 목록 %>
+    records: 페이지 처리된 목록, time_ago: true면 날짜를 '3일 전'처럼 표시 %>
 <% model = records.klass %>
 <section class="post-list sub_main">
   <%= render :partial => 'layouts/ad' %>
@@ -21,16 +21,19 @@
             <% if excerpt.present? %><p><%= excerpt.truncate(150) %></p><% end %>
             <div class="post-meta">
               <span><%= author_name(record) %></span>
-              <time datetime="<%= record.created_at.to_date.iso8601 %>"><%= record.created_at.strftime('%Y.%m.%d') %></time>
+              <% written_on = record.created_at.strftime('%Y.%m.%d') %>
+              <time datetime="<%= record.created_at.iso8601 %>" title="<%= written_on %>"><%= local_assigns[:time_ago] ? time_ago_in_words(record.created_at) : written_on %></time>
             </div>
           </div>
-          <% if record.respond_to?(:default_view_count) %>
-            <dl>
+          <dl>
+            <% if record.respond_to?(:default_view_count) %>
               <div><dt><%= t(:label_count) %></dt><dd><%= record.default_view_count + record.impressionist_count(:filter => :ip_address) %></dd></div>
-              <div><dt><%= t(:label_recommend_count) %></dt><dd><%= record.cached_votes_up %></dd></div>
+            <% end %>
+            <div><dt><%= t(:label_recommend_count) %></dt><dd><%= record.cached_votes_up %></dd></div>
+            <% if record.respond_to?(:default_view_count) %>
               <div><dt>댓글</dt><dd><%= record.comment_threads.size %></dd></div>
-            </dl>
-          <% end %>
+            <% end %>
+          </dl>
         </li>
       <% end %>
     </ul>

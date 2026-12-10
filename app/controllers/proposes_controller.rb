@@ -1,6 +1,6 @@
 class ProposesController < ApplicationController
   load_and_authorize_resource  except: [:index, :show, :create]  
-  before_action :set_propose, only: [:show, :edit, :update, :destroy]
+  before_action :set_propose, only: [:show, :edit, :update, :destroy, :upvote]
   before_action -> { authorize_owner!(@propose) }, only: [:edit, :update, :destroy]
 
   def initialize(*params)
@@ -87,6 +87,19 @@ class ProposesController < ApplicationController
     respond_to do |format|
       format.html { redirect_to proposes_url }
       format.json { head :no_content }
+    end
+  end
+
+  # PUT /proposes/1/like
+  def upvote
+    respond_to do |format|
+      if @propose.liked_by current_user
+        format.html { redirect_to propose_path(@propose), :notice => t(:message_success_recommend)}
+        format.json { render :json => {vote_up: @propose.cached_votes_up}}
+      else
+        format.html { redirect_to propose_path(@propose) }
+        format.json { render :json => @propose.errors, :status => :unprocessable_content }
+      end
     end
   end
 

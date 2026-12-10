@@ -903,12 +903,12 @@ table td.sl_registered_date {
 
 /* 피해신고, 칭찬 목록 */
 .post-list {
-  ul {margin:0 0 1.5rem;padding:0;overflow:hidden;list-style:none}
-  li {position:relative;display:flex;align-items:center;gap:2rem;padding:1.25rem 1.5rem}
-  li + li {border-top:1px solid var(--bs-border-color-translucent)}
-  li:nth-child(even) {background:rgba(var(--bs-emphasis-color-rgb), .04)}
-  li:hover {background:rgba(var(--bs-emphasis-color-rgb), .08)}
-  li:hover h3 a {color:var(--bs-link-color)}
+  > ul {margin:0 0 1.5rem;padding:0;overflow:hidden;list-style:none}
+  > ul > li {position:relative;display:flex;align-items:center;gap:2rem;padding:1.25rem 1.5rem}
+  > ul > li + li {border-top:1px solid var(--bs-border-color-translucent)}
+  > ul > li:nth-child(even) {background:rgba(var(--bs-emphasis-color-rgb), .04)}
+  > ul > li:hover {background:rgba(var(--bs-emphasis-color-rgb), .08)}
+  > ul > li:hover h3 a {color:var(--bs-link-color)}
 
   h3 {margin:0 0 .3rem;font-size:1.1rem;font-weight:bold;line-height:1.45;overflow-wrap:anywhere}
   h3 a {color:var(--bs-body-color);text-decoration:none}
@@ -1201,7 +1201,7 @@ table td.sl_registered_date {
   .post-form .home-card {padding:1.25rem}
   .model-picture > span {width:88px;height:88px}
   .post-form-actions .btn {flex:1}
-  .post-list li {flex-direction:column;align-items:stretch;gap:.6rem;padding:1rem}
+  .post-list > ul > li {flex-direction:column;align-items:stretch;gap:.6rem;padding:1rem}
   .post-list dl {gap:1rem}
   .post-list dl > div {display:flex;gap:.3rem;font-size:.85rem}
   .post-list dt {font-size:inherit}
