@@ -3,6 +3,8 @@ require "uri"
 require "json"
 
 class ImproveController < ApplicationController
+  # 개선안은 작성자 정보가 없으므로 수정, 삭제는 관리자만
+  before_action :authenticate_admin!, only: [:edit, :update, :destroy]
   before_action :set_improve, only: [:show, :edit, :update, :destroy]
 
   def initialize(*params)
@@ -13,7 +15,7 @@ class ImproveController < ApplicationController
   # GET /improve
   # GET /improve.json
   def index
-    @improve = Improve.all
+    @improve = Improve.where(enable: true)
 
     respond_to do |format|
       format.html # index.html.erb
@@ -24,6 +26,7 @@ class ImproveController < ApplicationController
   # GET /improve/1
   # GET /improve/1.json
   def show
+    ensure_visible!(@improve)
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @improve }
@@ -49,12 +52,11 @@ class ImproveController < ApplicationController
   # POST /improve.json
   def create
     @improve = Improve.new(improve_params)
-    @improve.content = @improve.raw_content
 
     if Rails.env.production?
       unless verify_turnstile
         flash.now[:alert] = "로봇 차단됨"
-        render :new and return
+        render :new, status: :unprocessable_content and return
       end
     end
 
@@ -73,7 +75,7 @@ class ImproveController < ApplicationController
         format.html { redirect_to @improve, :notice=> @controller_name + t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @improve.errors, status: :unprocessable_content }
       end
     end
@@ -109,7 +111,7 @@ class ImproveController < ApplicationController
 
     # Use callbacks to share common setup or constraints between actions.
     def set_improve
-      @imporve = Improve.find(params[:id])
+      @improve = Improve.find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

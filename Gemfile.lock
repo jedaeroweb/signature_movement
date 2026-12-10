@@ -265,6 +265,7 @@ GEM
     jbuilder (2.14.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
+    json (2.21.2)
     json-jwt (1.15.3.1)
       activesupport (>= 4.2)
       aes_key_wrap
@@ -594,6 +595,7 @@ DEPENDENCIES
   importmap-rails
   impressionist
   jbuilder
+  json (~> 2.19)
   kaminari
   meta-tags
   mysql2

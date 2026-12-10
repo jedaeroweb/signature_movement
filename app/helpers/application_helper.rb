@@ -40,4 +40,18 @@ module ApplicationHelper
   def get_dt_format(date)
     return I18n.l date.to_date
   end
+
+  # 태그 없이 저장된 예전 글은 에디터가 줄바꿈을 지우므로 <br>로 바꿔서 넘긴다
+  def editor_content(content)
+    html = content&.body&.to_html.to_s
+    html.match?(/<[a-z]/i) ? html : html.gsub(/\r?\n/, '<br>')
+  end
+
+  # 태그 없이 저장된 예전 글은 줄바꿈을 살리고, 에디터로 쓴 글은 그대로 출력
+  def rich_content(content)
+    html = content.respond_to?(:body) ? content.body&.to_html.to_s : content.to_s
+    return content.to_s if content.respond_to?(:body) && html.match?(/<[a-z]/i)
+
+    simple_format(html)
+  end
 end

@@ -17,84 +17,70 @@
     <div id="main_main" class="col-12">
       <%= render :partial => 'layouts/aside' %>
       <% unless user_signed_in? %>
-        <div class="row">
-          <div class="col-12">
-            <div class="jumbotron rounded-3 p-5">
-              <h2><%= raw t(:home_main_title) %></h2>
-              <p class="lead"><%= raw t(:home_main_description) %></p>
-              <%= link_to sign_path do %>
-                <b><%= t(:sign) %></b>
-              <% end %>
-            </div>
+        <div class="home-hero">
+          <h2><%= raw t(:home_main_title) %></h2>
+          <p><%= raw t(:home_main_description) %></p>
+          <div class="home-hero-actions">
+            <%= link_to t(:sign), new_user_registration_path, :class => 'btn btn-primary btn-lg' %>
+            <%= link_to t(:login), new_user_session_path, :class => 'btn btn-outline-light btn-lg d-lg-none' %>
+            <span>지금까지 <b><%= number_with_delimiter(@user_count) %></b>명이 서명했습니다</span>
           </div>
         </div>
       <% end %>
-      <div class="row">
-        <nav class="col-12">
-          <ul class="nav nav-tabs">
-            <li class="nav-item"><%= link_to('KB망하게 하기 서명', { :controller => 'home', :tab => 'default' }, :class => default_menu_class) %></li>
-            <li class="nav-item"><%= link_to('KB관련 기사', { :controller => 'home', :tab => 'article' }, :class => article_menu_class) %></li>
-            <li class="nav-item"><%= link_to('공지사항', { :controller => 'home', :tab => 'notice' }, :class => notice_menu_class) %></li>
-          </ul>
-        </nav>
-      </div>
+      <nav class="home-tabs">
+        <ul class="nav nav-tabs">
+          <li class="nav-item"><%= link_to('서명', { :controller => 'home', :tab => 'default' }, :class => default_menu_class, 'aria-current' => ('page' if default_menu_class.include?('active'))) %></li>
+          <li class="nav-item"><%= link_to('KB관련 기사', { :controller => 'home', :tab => 'article' }, :class => article_menu_class, 'aria-current' => ('page' if article_menu_class.include?('active'))) %></li>
+          <li class="nav-item"><%= link_to('공지사항', { :controller => 'home', :tab => 'notice' }, :class => notice_menu_class, 'aria-current' => ('page' if notice_menu_class.include?('active'))) %></li>
+        </ul>
+      </nav>
       <div id="main_layer">
 <% end %>
-<div class="row">
-  <div class="col-12">
-    <% if params[:tab].present? %>
-      <% if params[:tab] == 'default' %>
-        <%= render :partial => 'users/index' %>
-      <% end %>
-      <% if params[:tab] == 'article' %>
-        <%= render :partial => 'articles/index' %>
-      <% end %>
-      <% if params[:tab] == 'notice' %>
-        <%= render :partial => 'notices/index' %>
-      <% end %>
-    <% else %>
-      <%= render :partial => 'users/index' %>
-    <% end %>
+<% if params[:tab] == 'article' %>
+<%= render :partial => 'articles/index' %>
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <article class="home-card home-text">
+      <h2>횡령,횡포엔 1등,업무엔 꼴등</h2>
+      <p>엄마나~~ 역시 규모는 최고구만 직원이 2만 2천명이야??<br/> 그래서 능률은 다른은행에 비해 그
+        정도였구만=><%= link_to 'KB는 꼴찌', 'http://www.newspim.com/view.jsp?newsId=20131107000999', :target => '_blank' %>
+      </p>
+    </article>
+  </div>
+  <div class="col-12 col-lg-6">
+    <article class="home-card home-text">
+      <h2>KB가 망할날이 오는가보네요</h2>
+      <p>일본에서도 사고내고, 카자흐스탄에서는 최대부실 적자, 직원은 100억 횡령= 뭐 평상시에도 있던 일이지만 이번에 터지네요<br/>
+        <%= link_to '불법대출,비리 사과문', 'https://omoney.kbstar.com/quics?page=C018592&bbsMode=view&articleId=8580', :target => '_blank' %>
+      </p>
+      <p>카드 정보유출에 우리가 빠지면 섭섭하지요?~ 이놈들은 이제 사과문 올리는게 일이 되었구만<br/>
+        <%= link_to '고객정보유출 사과문', 'https://otalk.kbstar.com/quics?page=C019391&bbsMode=view&articleId=6709', :target => '_blank' %>
+      </p>
+    </article>
   </div>
 </div>
-<hr class="mt-3 mb-4">
-<div class="row">
-  <% if params[:tab].present? %>
-    <% if params[:tab] == 'default' %>
-      <%= render :partial => 'ad_models/index' %>
-    <% end %>
-    <% if params[:tab] == 'article' %>
-      <div class="col-12 col-lg-6">
-      <article class="bg-body rounded-3 p-3">
-        <h3>횡령,횡포엔 1등,업무엔 꼴등</h3>
-        <p style="margin-top:20px">엄마나~~ 역시 규모는 최고구만 직원이 2만 2천명이야??<br/> 그래서 능률은 다른은행에 비해 그
-          정도였구만=><%= link_to 'KB는 꼴찌', 'http://www.newspim.com/view.jsp?newsId=20131107000999', :target => '_blank' %>
-        </p>
-      </article>
-      </div>
-      <div class="col-12 col-lg-6">
-      <article class="bg-body rounded-3 p-3">
-        <h3>KB가 망할날이 오는가보네요</h3>
-        <p>일본에서도 사고내고, 카자흐스탄에서는 최대부실 적자, 직원은 100억 횡령= 뭐 평상시에도 있던 일이지만 이번에 터지네요<br/>
-          <%= link_to '불법대출,비리 사과문', 'https://omoney.kbstar.com/quics?page=C018592&bbsMode=view&articleId=8580', :target => '_blank' %>
-        <p>카드 정보유출에 우리가 빠지면 섭섭하지요?~ 이놈들은 이제 사과문 올리는게 일이 되었구만<br/>
-          <%= link_to '고객정보유출 사과문', 'https://otalk.kbstar.com/quics?page=C019391&bbsMode=view&articleId=6709', :target => '_blank' %>
-        </p>
-      </article>
-      </div>
-    <% end %>
-    <% if params[:tab] == 'notice' %>
-      <div class="col-12 col-lg-6">
-      <%= render :partial => 'reports/index' %>
-      </div>
-      <div class="col-12 col-lg-6">
-      <%= render :partial => 'compliments/index' %>
-      </div>
-    <% end %>
-  <% else %>
-      <%= render :partial => 'ad_models/index' %>
-  <% end %>
+<% elsif params[:tab] == 'notice' %>
+<%= render :partial => 'notices/index' %>
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <%= render :partial => 'reports/index' %>
+  </div>
+  <div class="col-12 col-lg-6">
+    <%= render :partial => 'compliments/index' %>
+  </div>
 </div>
+<% else %>
+<%= render :partial => 'users/index' %>
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <%= render :partial => 'reports/index' %>
+  </div>
+  <div class="col-12 col-lg-6">
+    <%= render :partial => 'compliments/index' %>
+  </div>
+</div>
+<%= render :partial => 'ad_models/index' %>
+<% end %>
 <% unless (params[:no_nav]) %>
   </div>
   </div>
@@ -102,6 +88,6 @@
 <% end %>
 <% content_for :json_ld do %>
   <script type="application/ld+json">
-    <%= raw(JSON.pretty_generate(json_ld_tag())) %>
+    <%= raw(json_escape(JSON.pretty_generate(json_ld_tag()))) %>
   </script>
 <% end %>

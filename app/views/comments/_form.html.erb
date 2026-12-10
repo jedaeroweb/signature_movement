@@ -1,11 +1,10 @@
-<%= form_for new_comment, data: { 'action'=>"submit->comment#submit"} do |f| %>
-  <%= f.hidden_field :commentable_id, value: new_comment.commentable_id %>
-  <%= f.hidden_field :commentable_type, value: new_comment.commentable_type %>
-  <div class="field form-group">
-    <%= f.text_area :body, class: 'form-control', data: { 'comment-target'=>"textarea"} %>
-  </div>
-
-  <div class="field form-group">
-    <%= submit_tag "댓글 작성", style: "float: right" %><br/>
-  </div>
+<%# parent: 답댓글일 때만 원래 댓글을 넘긴다 %>
+<% parent = local_assigns[:parent] %>
+<% label = parent ? '답댓글' : '댓글' %>
+<%= form_for new_comment, html: { id: nil, class: 'comment-form' } do |f| %>
+  <%= f.hidden_field :commentable_id, id: nil %>
+  <%= f.hidden_field :commentable_type, id: nil %>
+  <% if parent %><%= f.hidden_field :comment_id, value: parent.id, id: nil %><% end %>
+  <%= f.text_area :body, id: nil, class: 'form-control', rows: 3, required: true, placeholder: "#{label}을 남겨주세요", 'aria-label': "#{label} 내용" %>
+  <%= f.submit "#{label} 작성", class: 'btn btn-primary' %>
 <% end %>

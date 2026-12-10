@@ -1,0 +1,23 @@
+<%# 관리자 상세 공통 틀. 본문은 블록에서 받는다
+    record: 레코드, title: 제목, fields: [[이름, 값], ...] %>
+<div class="admin-show">
+	<%= link_to polymorphic_path([:admin, record.class]), class: 'admin-back' do %>&larr; <%= record.model_name.human %> <%= t(:action_index) %><% end %>
+	<div class="admin-head">
+		<h2><%= title %></h2>
+		<div class="admin-actions">
+			<% if can? :update, record %><%= admin_edit_link(record, css: 'btn btn-primary') %><% end %>
+			<% if can? :destroy, record %><%= admin_delete_link(record, css: 'btn btn-outline-danger') %><% end %>
+		</div>
+	</div>
+	<div class="admin-panel">
+		<dl class="admin-fields">
+			<% fields.each do |label, value| %>
+				<div><dt><%= label %></dt><dd><%= value.presence || '-' %></dd></div>
+			<% end %>
+			<div><dt><%= record.class.human_attribute_name(:enable) %></dt><dd><%= render 'admin/shared/enable_toggle', record: record %></dd></div>
+			<div><dt><%= t(:label_created_at) %></dt><dd><%= l record.created_at, format: '%Y-%m-%d %H:%M' %></dd></div>
+			<div><dt><%= t(:label_updated_at) %></dt><dd><%= l record.updated_at, format: '%Y-%m-%d %H:%M' %></dd></div>
+		</dl>
+		<%= yield %>
+	</div>
+</div>

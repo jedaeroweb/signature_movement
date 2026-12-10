@@ -37,14 +37,14 @@ class Admin::NoticesController < Admin::AdminController
   # POST /admin/notices
   # POST /admin/notices.json
   def create
-    @admin_notice = Notice.new(notice_params)
+    @admin_notice = Notice.new(notice_params.merge(user_id: current_admin.id))
 
     respond_to do |format|
       if @admin_notice.save
-        format.html { redirect_to admin_notice_path(@admin_notice), :notice=> t(:notice, scope: [:activerecord, :ad_models]) +t(:message_success_create)}
+        format.html { redirect_to admin_notice_path(@admin_notice), :notice=> t(:notice, scope: [:activerecord, :models]) +t(:message_success_create)}
         format.json { render json: @admin_notice, status: :created, location: @admin_notice }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_notice.errors, status: :unprocessable_content }
       end
     end
@@ -55,10 +55,10 @@ class Admin::NoticesController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_notice.update(notice_params)
-        format.html { redirect_to admin_notice_path(@admin_notice), :notice=> t(:notice, scope: [:activerecord, :ad_models]) +t(:message_success_update)}
+        format.html { redirect_to admin_notice_path(@admin_notice), :notice=> t(:notice, scope: [:activerecord, :models]) +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_notice.errors, status: :unprocessable_content }
       end
     end
@@ -83,6 +83,6 @@ class Admin::NoticesController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def notice_params
-    params.require(:notice).permit(:id, :title, :content, :enable).merge(user_id: current_admin.id)
+    params.require(:notice).permit(:id, :title, :content, :enable)
   end
 end

@@ -1,22 +1,18 @@
-<div class="sl_show">
-	<p>
-		<b><%=t(:name,scope:[:activerecord,:attributes,:user]) %></b>
-		<%= @admin_user.name %>
-	</p>
-	<p>
-		<b><%=t(:enable,scope:[:activerecord,:attributes,:user]) %></b>
-		<%=raw flagToString(@admin_user.enable) %>
-	</p>
-	<p>
-  	<b><%=t(:label_created_at) %></b>
-  	<%= @admin_user.created_at %>
-  </p>
-  <p>
-  	<b><%=t(:label_updated_at) %></b>
-  	<%= @admin_user.created_at %>
-  </p>
-</div>
-<% if can? :update, @admin_user %>
-<%= link_to t(:link_edit), edit_admin_user_path(@admin_user) %> |
+<%= render layout: 'admin/shared/show', locals: { record: @admin_user, title: @admin_user.name, fields: [
+  [User.human_attribute_name(:email), @admin_user.email],
+  [User.human_attribute_name(:reports_count), @admin_user.reports_count],
+  [User.human_attribute_name(:compliments_count), @admin_user.compliments_count],
+  [User.human_attribute_name(:sign_in_count), @admin_user.sign_in_count]
+] } do %>
+	<% if @admin_user.user_pictures.any? %>
+		<div class="admin-photo">
+			<% @admin_user.user_pictures.each do |user_picture| %>
+				<%= image_tag user_picture.picture.medium_thumb.url, alt: '' %>
+			<% end %>
+		</div>
+	<% end %>
+	<section class="admin-content">
+		<h3><%= User.human_attribute_name(:description) %></h3>
+		<%= simple_format(@admin_user.description.presence || '-') %>
+	</section>
 <% end %>
-<%= link_to t(:link_list), admin_users_path %>

@@ -161,7 +161,7 @@ module JsonLdHelper
       "dateModified": notice.updated_at.iso8601,
       "author": {
         "@type": "Person",
-        "name": notice.user.nickname || "관리자"
+        "name": notice.user&.name.presence || "관리자"
       },
       "publisher": {
         "@type": "Organization",

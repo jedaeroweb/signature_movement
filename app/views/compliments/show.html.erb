@@ -1,35 +1,7 @@
 <% breadcrumb :compliment, @compliment %>
-<div id="compliment_show" class="sub_main">
-  <div class="row">
-  <div class="slboard_content col-12">
-    <div class="sl_content_header">
-      <h3><%= @compliment.title %></h3>
-      <p>
-        <%= t(:user_id, scope: [:activerecord, :attributes, :compliment]) %> :
-        <span><%= link_to @compliment.user.name, user_path(@compliment.user) %></span>
-        <%= t(:label_created_at) %> : <span><%= get_dt_format(@compliment.created_at.to_date) %></span>
-      </p>
-    </div>
-    <div class="sl_content_main">
-      <div class="sl_content_text" itemprop="text"><%=simple_format @compliment.content %></div>
-      <%=render 'layouts/vote', vote_model: @compliment %>
-      </div>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-12">
-      <%= render partial: "comments/templete", locals: {commentable: @compliment, new_comment: @comment} %>
-    </div>
-  </div>
-  <div class="row">
-    <div class="btn-group btn-group-lg col-12" role="group" style="margin-top:3rem">
-      <%=link_to t(:link_list),compliments_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-    </div>
-  </div>
-</div>
+<%= render 'layouts/post', record: @compliment, tags: [@compliment.bank&.title, @compliment.compliment_category&.title], new_comment: @comment %>
 <% content_for :json_ld do %>
   <script type="application/ld+json">
-    <%= raw(JSON.pretty_generate(json_ld_for_article(@compliment))) %>
+    <%= raw(json_escape(JSON.pretty_generate(json_ld_for_article(@compliment)))) %>
   </script>
 <% end %>

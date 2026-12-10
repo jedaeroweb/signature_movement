@@ -34,6 +34,8 @@ class FaqsController < ApplicationController
   # GET /faqs/1
   # GET /faqs/1.json
   def show
+    ensure_visible!(@faq)
+
     condition={enable: true}
 
     @faq_categories = FaqCategory.where(condition)
@@ -42,7 +44,7 @@ class FaqsController < ApplicationController
     condition[:faq_category_id]=@categoryId
 
     @faq_count = Faq.where(condition).count
-    @faqs = Faq.where(:faq_category_id=>@categoryId).order('id desc').page(params[:page]).per(10)
+    @faqs = Faq.where(condition).order('id desc').page(params[:page]).per(10)
 
     respond_to do |format|
       format.html # _slide.html.erb

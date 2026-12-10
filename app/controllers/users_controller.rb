@@ -78,7 +78,7 @@ class UsersController < ApplicationController
     conditions[:flag]=params[:flag] if params[:flag].present?
 
 
-    @users = User.where('1=1')
+    @users = User.where(enable: true)
 
     if params[:cell_phone].present?
       @users = @users.where('mobile_num like ?', params[:cell_phone].strip+'%')
@@ -94,7 +94,7 @@ class UsersController < ApplicationController
     end
     @users = @users.order('id desc').page(params[:page]).per(params[:per_page])
 
-    @user_count=User.count
+    @user_count=User.where(enable: true).count
 
 
     respond_to do |format|
@@ -107,6 +107,7 @@ class UsersController < ApplicationController
   # GET /users/1.json
   def show
     @user= User.find(params[:id])
+    ensure_visible!(@user) unless @user == current_user
 
     @title=@user.name
     @comment  = Comment.build_from(@user, current_user, "")
@@ -143,7 +144,7 @@ class UsersController < ApplicationController
         format.html { redirect_to user_path(@user), :notice => @controller_name +t(:message_success_create)}
         format.json { render :json => @user, :status => :created, :location => @user }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", status: :unprocessable_content }
         format.json { render :json => @user.errors, :status => :unprocessable_content }
       end
     end
@@ -152,16 +153,12 @@ class UsersController < ApplicationController
   # PUT /users/1
   # PUT /users/1.json
   def update
-
-    puts @user
-    puts user_params
-
     respond_to do |format|
       if @user.update(user_params)
         format.html { redirect_to user_path(@user), :notice => @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render :action => "sign" }
+        format.html { render :action => "sign", status: :unprocessable_content }
         format.json { render :json => @user.errors, :status => :unprocessable_content }
       end
     end

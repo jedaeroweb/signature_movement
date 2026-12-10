@@ -41,14 +41,14 @@ class Admin::ComplimentsController < Admin::AdminController
   # POST /admin/compliments
   # POST /admin/compliments.json
   def create
-    @admin_compliment = Compliment.new(compliment_params)
+    @admin_compliment = Compliment.new(compliment_params.merge(user_id: current_user.id))
 
     respond_to do |format|
       if @admin_compliment.save
-        format.html { redirect_to admin_compliment_path(@admin_compliment), notice: t(:compliment, scope: [:activerecord, :ad_models]) + t(:message_success_create)}
+        format.html { redirect_to admin_compliment_path(@admin_compliment), notice: t(:compliment, scope: [:activerecord, :models]) + t(:message_success_create)}
         format.json { render json: @admin_compliment, status: :created, location: @admin_compliment }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_compliment.errors, status: :unprocessable_content }
       end
     end
@@ -59,10 +59,10 @@ class Admin::ComplimentsController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_compliment.update(compliment_params)
-        format.html { redirect_to admin_compliment_path(@admin_compliment), notice: t(:compliment, scope: [:activerecord, :ad_models]) + t(:message_success_update)}
+        format.html { redirect_to admin_compliment_path(@admin_compliment), notice: t(:compliment, scope: [:activerecord, :models]) + t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_compliment.errors, status: :unprocessable_content }
       end
     end
@@ -87,6 +87,6 @@ class Admin::ComplimentsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def compliment_params
-    params.require(:compliment).permit(:compliment_category_id, :bank_id, :title, :content, :enable).merge(user_id: current_user.id)
+    params.require(:compliment).permit(:compliment_category_id, :bank_id, :title, :content, :enable)
   end
 end

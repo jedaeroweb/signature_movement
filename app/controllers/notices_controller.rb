@@ -1,5 +1,6 @@
 class NoticesController < ApplicationController
   impressionist :actions=>[:show]
+  before_action :authenticate_admin!, except: [:index, :show]
   before_action :set_notice, only: [:show, :edit, :update, :destroy]
 
   def initialize
@@ -11,12 +12,13 @@ class NoticesController < ApplicationController
   # GET /notices
   # GET /notices.json
   def index
-    @notices = Notice.order('id desc').page(params[:page]).per(10)
+    @notices = Notice.where(enable: true).order('id desc').page(params[:page]).per(10)
   end
 
   # GET /notices/1
   # GET /notices/1.json
   def show
+    ensure_visible!(@notice)
   end
 
   # GET /notices/new
@@ -39,7 +41,7 @@ class NoticesController < ApplicationController
         format.html { redirect_to @notice, notice: @controller_name +t(:message_success_create)}
         format.json { render action: 'show', status: :created, location: @notice }
       else
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_content }
         format.json { render json: @notice.errors, status: :unprocessable_content }
       end
     end
@@ -53,7 +55,7 @@ class NoticesController < ApplicationController
         format.html { redirect_to @notice, notice: @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: 'edit' }
+        format.html { render action: 'edit', status: :unprocessable_content }
         format.json { render json: @notice.errors, status: :unprocessable_content }
       end
     end

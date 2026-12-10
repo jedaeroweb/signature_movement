@@ -23,6 +23,6 @@
 </section>
 <% content_for :json_ld do %>
 	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(json_ld_for_article(@ad_model))) %>
+		<%= raw(json_escape(JSON.pretty_generate(json_ld_for_article(@ad_model)))) %>
 	</script>
 <% end %>

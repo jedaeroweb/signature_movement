@@ -48,6 +48,8 @@ gem 'sitemap_generator'
 gem 'meta-tags'
 gem 'gretel'
 gem 'nokogiri', '>= 1.14.3'
+# Rails 7.1의 ActiveSupport가 json 3에서 제거된 quirks_mode 옵션을 사용하므로 2.x로 고정
+gem 'json', '~> 2.19'
 gem 'impressionist'
 gem 'acts-as-taggable-on'
 gem 'acts_as_commentable_with_threading'

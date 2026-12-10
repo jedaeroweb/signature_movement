@@ -17,31 +17,31 @@ SitemapGenerator::Sitemap.create do
 
   add reports_path, :priority => 0.9, :changefreq => 'weekly'
 
-  Report.find_each do |report|
+  Report.where(enable: true).find_each do |report|
     add report_path(report), :lastmod => report.updated_at
   end
 
   add compliments_path, :priority => 0.9, :changefreq => 'weekly'
 
-  Compliment.find_each do |compliment|
+  Compliment.where(enable: true).find_each do |compliment|
     add compliment_path(compliment), :lastmod => compliment.updated_at
   end
 
   add notices_path, :priority => 0.9, :changefreq => 'weekly'
 
-  Notice.find_each do |notice|
+  Notice.where(enable: true).find_each do |notice|
     add notice_path(notice), :lastmod => notice.updated_at
   end
 
   add users_path, :priority => 0.9, :changefreq => 'weekly'
 
-  User.find_each do |user|
+  User.where(enable: true).find_each do |user|
     add user_path(user), :lastmod => user.updated_at
   end
 
   add faqs_path, :priority => 0.9, :changefreq => 'monthly'
 
-  Faq.find_each do |faq|
+  Faq.where(enable: true).find_each do |faq|
     add faq_path(faq), :lastmod => faq.updated_at
   end
 end

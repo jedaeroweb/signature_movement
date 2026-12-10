@@ -1,5 +1,5 @@
 <div id="compliment_edit" class="sub_main row">
-  <%= render 'form' %>
+  <%= render 'form', compliment: @compliment %>
   <div class="col-12">
     <%= link_to t(:link_show), @compliment %> |
     <%= link_to t(:link_list), compliments_path %>

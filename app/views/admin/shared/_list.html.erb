@@ -1,0 +1,42 @@
+<%# 관리자 목록 공통 틀. 번호, 사용여부, 등록일시, 관리 칸은 여기서 그리고 나머지 칸은 블록에서 받는다
+    model: 모델 클래스, records: 페이지 처리된 목록, columns: [[제목, 클래스], ...] %>
+<div class="admin-head">
+	<h2><%= model.model_name.human %> <small>총 <%= number_with_delimiter(records.total_count) %>건</small></h2>
+	<% if can? :create, model %>
+		<%= link_to t(:link_new), new_polymorphic_path([:admin, model]), class: 'btn btn-primary' %>
+	<% end %>
+</div>
+<div class="admin-panel">
+	<% if records.empty? %>
+		<p class="admin-empty"><%= t(:no_data) %></p>
+	<% else %>
+		<table class="table table-hover admin-table">
+			<thead>
+				<tr>
+					<th class="col-no"><%= t(:label_number) %></th>
+					<% columns.each do |label, css| %>
+						<th class="<%= css %>"><%= label %></th>
+					<% end %>
+					<th class="col-enable"><%= model.human_attribute_name(:enable) %></th>
+					<th class="col-date"><%= t(:label_created_at) %></th>
+					<th class="col-manage"><%= t(:label_manage) %></th>
+				</tr>
+			</thead>
+			<tbody>
+				<% records.each do |record| %>
+					<tr data-controller="row-link" data-action="click->row-link#visit" data-row-link-url-value="<%= polymorphic_path([:admin, record]) %>">
+						<td class="col-no"><%= record.id %></td>
+						<%= yield record %>
+						<td class="col-enable"><%= render 'admin/shared/enable_toggle', record: record %></td>
+						<td class="col-date"><%= record.created_at.to_date %></td>
+						<td class="col-manage">
+							<% if can? :update, record %><%= admin_edit_link(record) %><% end %>
+							<% if can? :destroy, record %><%= admin_delete_link(record) %><% end %>
+						</td>
+					</tr>
+				<% end %>
+			</tbody>
+		</table>
+	<% end %>
+</div>
+<%= paginate records %>

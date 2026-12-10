@@ -2,6 +2,7 @@ class ReportsController < ApplicationController
   load_and_authorize_resource  except: [:index, :show, :create]
   impressionist :actions=>[:show]
   before_action :set_report, only: [:show, :edit, :update, :destroy, :upvote, :downvote]
+  before_action -> { authorize_owner!(@report) }, only: [:edit, :update, :destroy]
 
   def initialize(*params)
     super(*params)
@@ -12,7 +13,7 @@ class ReportsController < ApplicationController
   # GET /reports
   # GET /reports.json
   def index
-    @reports = Report.order('id desc').page(params[:page]).per(10)
+    @reports = Report.where(enable: true).order('id desc').page(params[:page]).per(10)
 
     respond_to do |format|
       format.html { render layout: layout } # index.html.erb
@@ -23,6 +24,7 @@ class ReportsController < ApplicationController
   # GET /reports/1
   # GET /reports/1.json
   def show
+    ensure_visible!(@report)
     @title=@report.title
     @meta_description=@report.content.to_s
     @comment  = Comment.build_from(@report, current_user, "")
@@ -41,22 +43,19 @@ class ReportsController < ApplicationController
 
   # GET /reports/1/edit
   def edit
-      if @report.user_id!=current_user.id
-        redirect_to @report, :alert=> "권한이 없습니다."
-      end
   end
 
   # POST /reports
   # POST /reports.json
   def create
-    @report = Report.new(report_params)
+    @report = Report.new(report_params.merge(user_id: current_user.id))
 
     respond_to do |format|
       if @report.save
         format.html { redirect_to @report, :notice=> @controller_name +t(:message_success_create)}
         format.json { render json: @report, status: :created, location: @report }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @report.errors, status: :unprocessable_content }
       end
     end
@@ -70,7 +69,7 @@ class ReportsController < ApplicationController
         format.html { redirect_to @report, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @report.errors, status: :unprocessable_content }
       end
     end
@@ -118,6 +117,6 @@ class ReportsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def report_params
-      params.require(:report).permit(:report_category_id, :title, :content).merge(user_id: current_user.id)
+      params.require(:report).permit(:report_category_id, :title, :content)
     end
 end

@@ -37,6 +37,8 @@ ko:
   status_stop : '중지'
   flag_true : '사용'
   flag_false : '중지'
+  display : '보임'
+  hidden : '안보임'
   no_data : '글이 없습니다'
   no_photo : '사진이 없습니다'
   all : '전체'
@@ -241,17 +243,18 @@ ko:
       not_a_number: 에 숫자를 입력해 주세요
       not_an_integer: 에 정수를 입력해 주세요
       odd: 에 홀수를 입력해 주세요
+      required: 을(를) 선택해 주세요
       record_invalid: 데이터 검증에 실패하였습니다. %{errors}
       taken: 은(는) 이미 존재합니다.
       too_long: 은(는) %{count}자를 넘을 수 없습니다
-      too_short: 은(는) 적어도 %{count}자를 넘어야 합니다
+      too_short: 은(는) %{count}자 이상이어야 합니다
       wrong_length: 은(는) %{count}자여야 합니다
       already_confirmed: 이(가) 이미 승인되었습니다. 다시 로그인 해보시길 바랍니다.
       confirmation_period_expired: '%{period} 이내에 이메일 인증을 하셔야만 합니다. 다시 이메일 인증 요청을 보내시기 바랍니다.'
       expired: 만료되었습니다 새로운 요청을 해야합니다.
       not_found: 찾을 수 없습니다.
       not_locked: 이(가) 잠기지 않았습니다.
-      not_saved: '%{count}개의 오류로 %{resource}가 저장되는 것이 금지 되었습니다.'
+      not_saved: '%{count}개의 문제로 저장하지 못했습니다.'
     template:
       body: ! '다음 항목에 문제가 발견되었습니다:'
       header:
@@ -364,6 +367,7 @@ ko:
       report :
         user_id : '작성자'
         report_category_id : '피해유형'
+        report_category : '피해유형'
         title : '제목'
         enable : '사용여부'
         content : '내용'
@@ -374,7 +378,9 @@ ko:
       compliment :
         user_id : '작성자'
         bank_id : '칭찬은행'
+        bank : '칭찬은행'
         compliment_category_id : '칭찬유형'
+        compliment_category : '칭찬유형'
         title : '제목'
         enable : '사용여부'
         content : '내용'
@@ -389,6 +395,7 @@ ko:
       faq :
         faq_category_id : 'FAQ분류'
         title : '제목'
+        content : '내용'
         enable : '사용여부'
       faq_content :
         content : '내용'
@@ -405,6 +412,7 @@ ko:
       improve :
         title : '제목'
         raw_content : '내용'
+        content : '내용'
         enable : '사용여부'
       user :
         name : '이름'

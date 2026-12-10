@@ -31,14 +31,15 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource
   def create
+    build_resource(resource_params)
+
     if Rails.env.production?
       unless verify_turnstile
         flash.now[:alert] = "로봇 차단됨"
-        render :new and return
+        clean_up_passwords resource
+        render :new, status: :unprocessable_content and return
       end
     end
-
-    build_resource(resource_params)
 
     if resource.save
       if resource.active_for_authentication?

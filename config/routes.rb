@@ -50,7 +50,10 @@ SignatureMovement::Application.routes.draw do
 
   scope 'admin', module: 'admin', as: 'admin' do
     root to: 'home#index'
-    resources :users, :articles, :improve, :faq_categories, :faqs, :proposes, :compliment_categories, :compliments, :report_categories, :reports, :notices, :ad_models, :banks
+    resources :users, :articles, :improve, :faq_categories, :faqs, :proposes, :compliment_categories, :compliments, :report_categories, :reports, :notices, :ad_models, :banks do
+      # 목록의 보임/안보임 스위치
+      patch :enable, on: :member
+    end
   end
 
   resources :users do

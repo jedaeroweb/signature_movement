@@ -1,0 +1,21 @@
+<%# 관리자 작성, 수정 공통 틀. 사용여부와 저장 버튼은 여기서 그리고 나머지 입력칸은 블록에서 받는다
+    record: 레코드 %>
+<% list_path = polymorphic_path([:admin, record.class]) %>
+<div class="admin-show">
+	<%= link_to list_path, class: 'admin-back' do %>&larr; <%= record.model_name.human %> <%= t(:action_index) %><% end %>
+	<div class="admin-head">
+		<h2><%= record.model_name.human %> <%= record.persisted? ? t(:link_edit) : t(:link_new) %></h2>
+	</div>
+	<%= render 'users/shared/error_messages', resource: record %>
+	<%= form_with model: [:admin, record], class: 'admin-panel admin-form' do |form| %>
+		<%= yield form %>
+		<div class="form-check form-switch">
+			<%= form.check_box :enable, class: 'form-check-input', role: 'switch' %>
+			<%= form.label :enable, "#{record.class.human_attribute_name(:enable)} (끄면 사이트에 보이지 않습니다)", class: 'form-check-label' %>
+		</div>
+		<div class="admin-form-actions">
+			<%= link_to '취소', record.persisted? ? polymorphic_path([:admin, record]) : list_path, class: 'btn btn-outline-secondary' %>
+			<%= form.submit class: 'btn btn-primary' %>
+		</div>
+	<% end %>
+</div>

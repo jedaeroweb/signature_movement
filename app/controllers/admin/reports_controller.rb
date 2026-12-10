@@ -39,14 +39,14 @@ class Admin::ReportsController < Admin::AdminController
   # POST /admin/reports
   # POST /admin/reports.json
   def create
-    @admin_report = Report.new(report_params)
+    @admin_report = Report.new(report_params.merge(user_id: current_user.id))
 
     respond_to do |format|
       if @admin_report.save
-        format.html { redirect_to admin_reports_url, notice: t(:report, scope: [:activerecord, :ad_models]) + t(:message_success_create) }
+        format.html { redirect_to admin_reports_url, notice: t(:report, scope: [:activerecord, :models]) + t(:message_success_create) }
         format.json { render json: @admin_report, status: :created, location: @admin_report }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_report.errors, status: :unprocessable_content }
       end
     end
@@ -57,10 +57,10 @@ class Admin::ReportsController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_report.update(report_params)
-        format.html { redirect_to admin_reports_url, notice: t(:report, scope: [:activerecord, :ad_models]) + t(:message_success_update) }
+        format.html { redirect_to admin_reports_url, notice: t(:report, scope: [:activerecord, :models]) + t(:message_success_update) }
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_report.errors, status: :unprocessable_content }
       end
     end
@@ -85,6 +85,6 @@ class Admin::ReportsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def report_params
-    params.require(:report).permit(:report_category_id, :title, :content).merge(user_id: current_user.id)
+    params.require(:report).permit(:report_category_id, :title, :content, :enable)
   end
 end

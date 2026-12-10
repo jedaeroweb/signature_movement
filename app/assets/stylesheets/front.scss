@@ -296,7 +296,7 @@ header ul.dropdown-menu li a {
   white-space: nowrap;
 }
 
-#mobile_menu {cursor:pointer;display:none;z-index:999}
+#mobile_menu {cursor:pointer;display:none;z-index:999;padding:0;border:0;background:none;color:inherit;i {display:block;font-size:35px}}
 
 #top_menu {
   position: absolute;
@@ -327,10 +327,6 @@ header ul.dropdown-menu li a {
   margin: 0 auto
 }
 
-#sign_up {
-  margin-bottom: 30px
-}
-
 .no-display-title {
   margin: 0;
   padding: 0;
@@ -341,6 +337,8 @@ header ul.dropdown-menu li a {
 aside article h3 {
   margin: 0 0 10px;
   padding: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
   text-align: center
 }
 
@@ -402,30 +400,6 @@ footer address {
 
 .user .nav {
   margin-bottom: 20px
-}
-
-#main_main a.more {
-  position: absolute;
-  top: 0;
-  right: 15px;
-  text-decoration: none
-}
-
-#main_main a.more:hover {
-  text-decoration: underline
-}
-
-#main_main a.none_more {
-  top: -60px
-}
-
-#main_main .date {
-  float: right;
-  color: #999
-}
-
-#main_main .label {
-  font-size: 110%
 }
 
 #section_main_bottom article {
@@ -503,37 +477,6 @@ footer address {
   margin: 0 0 1.5em;
   padding: 0;
   font-weight: bold
-}
-
-.users {
-  border: 1px solid var(--bd-pre-bg);
-  margin-bottom: 5px;
-  padding: 1rem;
-}
-
-.users.media {
-  margin-top: 0;
-  margin-bottom: 15px
-}
-
-.users .vote {
-  text-align: right;
-}
-
-.users .vote a {
-  margin-left: 10px
-}
-
-.users .vote a:hover {
-  text-decoration: none
-}
-
-.users .vote a span {
-  vertical-align: top
-}
-
-#sign_up {
-  margin-top: 10px
 }
 
 #new_user .card, #edit_user .card, #new_session_form .card {
@@ -618,61 +561,8 @@ footer address {
   color: #333;
 }
 
-#main_model {
-  position: relative
-}
-
-#main_model .media a figure,#model_main .media a img {float:left;margin-right:2rem}
-
-#main_model .media-body,#model_main .media-body  {
-  float:left;
-}
-
-#main_model .carousel-inner a.nm {
-  margin-right: 0
-}
-
-#main_model .carousel-control {
-  width: 20px;
-  color: #999
-}
-
-#main_main .carousel-control-prev {
-  background: none;
-  top: 50px;
-  left: -20px;
-  z-index: 9;
-  width: 20px;
-  background: #ccc;
-  height: 150px
-}
-
-#main_main .carousel-control-next {
-  display:none;
-  background: none;
-  top: 50px;
-  right: -20px;
-  z-index: 9;
-  width: 20px;
-  background: #ccc;
-  height: 150px
-}
-
-#main_model .carousel-indicators li {
-  border:none;height: 20px
-}
-
-.carousel-indicators .active {background:#999}
-
-#main_model .media {
-  margin: 10px 0;
-  padding: 1% 2%;
-  height: 150px
-}
-
-#main_model .carousel-indicators {
-  top: 170px
-}
+#model_main .media a img {float:left;margin-right:2rem}
+#model_main .media-body {float:left}
 
 #slboard_model_main ul.media-list {
   clear: both;
@@ -822,6 +712,12 @@ table td.sl_registered_date {
   color: #999
 }
 
+.vote a, .vote button {
+  display:inline-flex;align-items:center;gap:.3rem;padding:0;border:0;background:none;
+  color:var(--bs-secondary-color);text-decoration:none;
+}
+.vote a:hover, .vote button:hover {color:var(--bs-link-color)}
+
 .already-vote {
   color: red
 }
@@ -936,8 +832,187 @@ table td.sl_registered_date {
   background:$secondary-bg
 }
 
-#main_main nav {
-  margin-bottom:1.5rem
+/* 메인페이지. 서명 목록은 /users 에서도 사용 */
+.home-hero {
+  margin-bottom:1.5rem;
+  padding:2.5rem;
+  border-radius:.5rem;
+  background:#37474f;
+  color:#fff;
+
+  h2 {margin:0 0 .5rem;font-size:2rem;font-weight:bold;line-height:1.35;word-break:keep-all}
+  p {margin:0 0 1.5rem;font-size:1.1rem;color:#dfe5e8;word-break:keep-all}
+}
+
+.home-hero-actions {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;
+  span {margin-left:.5rem;color:#dfe5e8}
+  b {font-size:1.35rem;color:#fff}
+}
+
+.home-tabs {
+  margin-bottom:1.5rem;
+
+  .nav {flex-wrap:nowrap;gap:.25rem;overflow:auto hidden;border-bottom:2px solid var(--bs-primary)}
+  .nav-link {
+    margin:0;padding:.7rem 1.5rem;border:0;border-radius:.5rem .5rem 0 0;
+    color:var(--bs-secondary-color);white-space:nowrap;
+  }
+  .nav-link:hover {background:var(--bs-secondary-bg);color:var(--bs-body-color);text-decoration:none}
+  .nav-link.active, .nav-link.active:hover {background:var(--bs-primary);color:#fff;font-weight:bold}
+}
+
+#main_layer > section, #main_layer > .row {margin-bottom:2.5rem}
+
+.home-head {
+  display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;
+
+  h2 {flex:1;min-width:0;margin:0;font-size:1.25rem;font-weight:bold}
+  h2 small {margin-left:.35rem;font-size:.9rem;font-weight:normal;color:var(--bs-secondary-color)}
+  a {flex:none;font-size:.9rem}
+}
+
+.home-card {
+  border:1px solid var(--bs-border-color-translucent);
+  border-radius:.5rem;
+  background:$secondary-bg;
+}
+
+.home-empty {margin:0;padding:2rem 1rem;text-align:center;color:var(--bs-secondary-color)}
+
+.home-text {
+  height:100%;padding:1.25rem;line-height:1.7;
+  h2 {margin:0 0 .75rem;font-size:1.1rem;font-weight:bold}
+  p:last-child {margin:0}
+}
+
+.home-list {
+  margin:0;padding:.25rem 1.25rem;list-style:none;
+
+  li {display:flex;align-items:baseline;gap:.75rem;padding:.7rem 0}
+  li + li {border-top:1px solid var(--bs-border-color-translucent)}
+  a {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bs-body-color)}
+  .home-author, time {flex:none;font-size:.85rem;color:var(--bs-secondary-color)}
+  time {font-variant-numeric:tabular-nums}
+}
+
+.signature-list {display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 22rem), 1fr));gap:.75rem}
+
+#main_user + nav {margin-top:1.5rem}
+
+.signature-photo {
+  display:flex;flex:none;align-items:center;justify-content:center;
+  width:44px;height:44px;overflow:hidden;border-radius:50%;
+  background:var(--bs-tertiary-bg);color:var(--bs-secondary-color);
+  img {width:100%;height:100%;object-fit:cover}
+}
+
+/* 이름의 stretched-link가 카드 전체를 덮으므로 좋아요만 그 위에 올린다 */
+.signature {
+  position:relative;display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;
+  &:hover {border-color:var(--bs-primary)}
+  h3 a:hover {text-decoration:none}
+  .vote {position:relative;z-index:2}
+  .vote a, .vote button {padding:.5rem;margin:-.5rem}
+  .signature-body {flex:1;min-width:0}
+  h3 {margin:0 0 .15rem;font-size:1rem;font-weight:bold}
+  h3 a {color:var(--bs-body-color)}
+  p {margin:0;font-size:.95rem;overflow-wrap:anywhere}
+  .vote {flex:none}
+  .vote .material-icons {font-size:20px}
+}
+
+/* 서명 상세 */
+
+.signature-detail {padding:2rem;
+
+  .signature-detail-head {
+    display:flex;float:none;align-items:center;gap:1.25rem;height:auto;padding:0;border:0;background:none;
+    h2 {margin:0;font-size:1.5rem;font-weight:bold;overflow-wrap:anywhere}
+    time {font-size:.9rem;color:var(--bs-secondary-color)}
+  }
+  .signature-photo {width:88px;height:88px}
+  span.signature-photo {font-size:44px}
+
+  blockquote {
+    margin:1.75rem 0;padding-left:1.25rem;border-left:4px solid var(--bs-primary);
+    font-size:1.35rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere;
+  }
+}
+
+.signature-pictures {
+  display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.75rem;
+  img {width:100px;height:100px;border-radius:.5rem;object-fit:cover}
+}
+
+.signature-detail-foot, .post-foot {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.4rem;
+  padding-top:1.25rem;border-top:1px solid var(--bs-border-color-translucent);
+}
+
+/* 피해신고, 칭찬 상세 */
+.post-detail {
+  max-width:860px;margin:0 auto;
+  > article {padding:2rem}
+}
+
+.post-tag {
+  display:inline-block;margin:0 .25rem .6rem 0;padding:.15rem .6rem;border-radius:.25rem;
+  background:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis);font-size:.85rem;
+}
+
+.post-head {
+  padding-bottom:1.25rem;border-bottom:1px solid var(--bs-border-color-translucent);
+  h2 {margin:0 0 .5rem;font-size:1.6rem;font-weight:bold;line-height:1.4;overflow-wrap:anywhere}
+  p {display:flex;gap:.75rem;margin:0;font-size:.95rem}
+  time {color:var(--bs-secondary-color)}
+}
+
+.post-body {
+  min-height:8rem;padding:1.75rem 0;font-size:1.05rem;line-height:1.8;overflow-wrap:anywhere;
+  img {max-width:100%;height:auto}
+}
+
+/* 댓글 */
+.comments {
+  margin:2.5rem 0 1.5rem;
+
+  h3 {margin:0 0 1rem;font-size:1.25rem;font-weight:bold}
+  h3 small {font-weight:normal;color:var(--bs-secondary-color)}
+  details {margin-top:.5rem}
+  summary {width:fit-content;font-size:.9rem;color:var(--bs-secondary-color);cursor:pointer}
+}
+
+.comments-login {margin:0;padding:1.25rem;border:1px dashed var(--bs-border-color);border-radius:.5rem;text-align:center}
+.comment-thread {padding:1rem 0;border-top:1px solid var(--bs-border-color)}
+.comment-thread + .comment-form, .comment-thread + .comments-login {margin-top:1rem}
+.comment-children {margin:1rem 0 0 .5rem;padding-left:1rem;border-left:2px solid var(--bs-border-color)}
+.comment-children .comment + .comment {margin-top:1rem}
+
+.comment-head {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;margin-bottom:.25rem;
+  time {font-size:.85rem;color:var(--bs-secondary-color)}
+  a {margin-left:auto;font-size:.85rem;color:var(--bs-danger)}
+}
+.comment-body {white-space:pre-wrap;overflow-wrap:anywhere}
+
+.comment-form {
+  display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;margin-top:.5rem;
+}
+
+.model-list {display:grid;grid-template-columns:repeat(auto-fit, minmax(10rem, 1fr));gap:.75rem}
+
+.model {
+  overflow:hidden;color:var(--bs-body-color);text-decoration:none;
+  &:hover {border-color:var(--bs-primary);text-decoration:none}
+  img {display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  strong, span {display:block;margin:0 .9rem}
+  strong {margin-top:.75rem}
+  span {
+    display:-webkit-box;margin-top:.15rem;margin-bottom:.9rem;overflow:hidden;
+    -webkit-box-orient:vertical;-webkit-line-clamp:2;
+    font-size:.9rem;color:var(--bs-secondary-color);
+  }
 }
 
 
@@ -945,7 +1020,6 @@ table td.sl_registered_date {
   #top_menu {display:none}
   #mobile_menu {display:block;position:absolute;top:5px;right:10px;}
 
-  .carousel-indicators {display:none}
   header {
     border-bottom: 0;
     margin: 0;
@@ -998,6 +1072,13 @@ table td.sl_registered_date {
     padding: 10px;
     border-radius: 0;
   }
+
+  /* 주 메뉴는 한 줄로 표시 */
+  header nav ul.nav-pills {justify-content:space-between;flex-wrap:nowrap}
+  header nav ul.nav-pills > li {width:auto;clear:none}
+  header nav ul.nav-pills > li > a {padding:8px 0;border-bottom:0;font-size:1rem;text-indent:0;white-space:nowrap}
+  header nav ul.dropdown-menu {width:auto;padding:.25rem 0}
+  header nav ul.dropdown-menu li a {float:none;padding:.6rem 1rem;border-bottom:0;font-size:1rem;text-indent:0}
 
   header nav ul li a:hover {
     text-decoration: none;
@@ -1089,16 +1170,20 @@ table td.sl_registered_date {
   }
 
   .side_nav {
-    position: fixed;
-    top:0;
-    height: 100hv;
-    left:-500px;
-    width:80%;
-    max-width: 500px;
-    z-index:999;
-    padding:3% 5% 3% 3%;
-    background-color: $body-bg;
+    --bs-offcanvas-width:min(80%, 320px);
+    padding:1.25rem;
+    .btn-close {position:absolute;top:1rem;right:1rem}
+    h2 {margin-right:2rem;font-size:1.3rem}
   }
+
+  .home-hero, .signature-detail, .post-detail > article {padding:1.5rem}
+  .home-tabs .nav-item {flex:1}
+  .home-tabs .nav-link {padding:.7rem .5rem;text-align:center}
+  .home-hero h2 {font-size:1.5rem}
+  .home-hero-actions span {width:100%;margin-left:0}
+  .home-list {padding:.25rem 1rem}
+  .home-list .home-author {display:none}
+  .model-list {grid-template-columns:1fr 1fr}
 
   .jumbotron {margin:1rem 0}
   .jumbotron.p-5 {padding:20px !important}
@@ -1108,8 +1193,6 @@ table td.sl_registered_date {
   }
 
   #new_session_form label.text-right {text-align:left !important}
-
-  #main_main .carousel-control-prev, #main_main .carousel-control-next { display:none}
 }
 
 @media all and (min-width: 768px) and (max-width: 992px) {
@@ -1132,6 +1215,9 @@ table td.sl_registered_date {
   }
 
   header h1 a {display:block;margin-top:1.5rem}
+  header h1 {font-size:1.5rem}
+  header nav a {font-size:1.1em}
+  #main_main {padding-top:1.5rem}
 
   header nav ul {
     clear: both;
@@ -1265,6 +1351,7 @@ table td.sl_registered_date {
   }
   #main_main {
     position: relative;
+    min-height: 1040px; /* 왼쪽에 겹쳐 놓인 aside 높이 */
     padding-left: 335px
   }
   footer ul li a, footer address {
@@ -1281,10 +1368,6 @@ table td.sl_registered_date {
   }
 
   #top_menu {top:20px}
-
-  #main_main .carousel-control-next {
-    display:flex;
-  }
 
   .container {
     width: 1500px
@@ -1306,6 +1389,6 @@ table td.sl_registered_date {
 
   #faqList dt.on a {background:#ccc}
   .page-header h1, .page-header h2 {color: var(--bs-body-color)}
-  header,footer,.jumbotron,.media,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd,#faqList dt a.title {background-color:var(--bs-secondary-bg)}
+  header,footer,.jumbotron,.media,.home-card,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th,#faqList dd,#faqList dt a.title {background-color:var(--bs-secondary-bg)}
   nav#main-menu .active > a {color:#0cf}
 }

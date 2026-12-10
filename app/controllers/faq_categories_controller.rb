@@ -10,7 +10,7 @@ class FaqCategoriesController < ApplicationController
   # GET /faq_categories
   # GET /faq_categories.json
   def index
-    @faq_categories = FaqCategory.order('id desc').page(params[:page]).per(10)
+    @faq_categories = FaqCategory.where(enable: true).order('id desc').page(params[:page]).per(10)
     @script='board/faqs/index'
 
     respond_to do |format|
@@ -22,6 +22,7 @@ class FaqCategoriesController < ApplicationController
   # GET /faq_categories/1
   # GET /faq_categories/1.json
   def show
+    ensure_visible!(@faq_category)
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @faq_category }

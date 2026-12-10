@@ -1,49 +1,33 @@
-<aside id="main-menu" class="col-12 col-md-2 col-xxl-1">
-  <h1><a href="/admin"><%= t(:application_name) %></a></h1>
-  <nav>
+<%# [모델, 아이콘, [하위 모델, ...]] %>
+<% menus = [
+  [Report, 'local_cafe', [ReportCategory]],
+  [Compliment, 'local_cafe', [ComplimentCategory, Bank]],
+  [Notice, 'local_cafe', []],
+  [Propose, 'local_cafe', []],
+  [Improve, 'local_cafe', []],
+  [AdModel, 'local_cafe', []],
+  [Article, 'local_cafe', []],
+  [Faq, 'local_cafe', [FaqCategory]],
+  [User, 'person', []]
+] %>
+<aside id="main-menu" class="col-12 col-md-3 col-lg-2">
+  <div class="menu-head">
+    <h1><a href="/admin"><%= t(:application_name) %></a></h1>
+    <button type="button" class="btn d-md-none" data-bs-toggle="collapse" data-bs-target="#admin-nav" aria-expanded="false" aria-controls="admin-nav">메뉴</button>
+  </div>
+  <nav id="admin-nav" class="collapse d-md-block">
     <ul class="nav">
-      <li class="nav-item
-            <% if ['admin/reports','admin/report_categories'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_reports_path, :class => "nav-link" do %>
-          <i class="material-icons">local_cafe</i><span><%= t(:report, scope: [:activerecord, :models]) %></span>
+      <% menus.each do |model, icon, children| %>
+        <% [model, *children].each do |item| %>
+          <% path = polymorphic_path([:admin, item]) %>
+          <% active = request.path == path || request.path.start_with?("#{path}/") %>
+          <li class="nav-item<%= ' nav-sub' unless item == model %><%= ' active' if active %>">
+            <%= link_to path, class: 'nav-link', 'aria-current': ('page' if active) do %>
+              <% if item == model %><i class="material-icons" aria-hidden="true"><%= icon %></i><% end %><span><%= item.model_name.human %></span>
+            <% end %>
+          </li>
         <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/compliments','admin/compliment_categories'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_compliments_path, :class => "nav-link" do %>
-          <i class="material-icons">local_cafe</i><span><%= t(:compliment, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/notices'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_notices_path, :class => "nav-link" do %>
-          <i class="material-icons">local_cafe</i><span><%= t(:notice, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/proposes'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_proposes_path, :class => "nav-link" do %>
-          <i class="material-icons">local_cafe</i><span><%= t(:propose, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/ad_models'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_ad_models_path, :class => "nav-link" do %>
-          <i class="material-icons">local_cafe</i><span><%= t(:ad_model, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/users'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_users_path, :class => "nav-link" do %>
-          <i class="material-icons">person</i><span><%= t(:user, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
+      <% end %>
     </ul>
   </nav>
 </aside>

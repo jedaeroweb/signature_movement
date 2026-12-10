@@ -16,6 +16,6 @@
 </div>
 <% content_for :json_ld do %>
 	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(json_ld_for_notice(@notice))) %>
+		<%= raw(json_escape(JSON.pretty_generate(json_ld_for_notice(@notice)))) %>
 	</script>
 <% end %>

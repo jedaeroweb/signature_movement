@@ -45,10 +45,10 @@ class Admin::BanksController < Admin::AdminController
 
     respond_to do |format|
       if @admin_bank.save
-        format.html { redirect_to admin_bank_path(@admin_bank), notice: t(:bank, scope: [:activerecord, :ad_models]) + t(:message_success_create)}
+        format.html { redirect_to admin_bank_path(@admin_bank), notice: t(:bank, scope: [:activerecord, :models]) + t(:message_success_create)}
         format.json { render json: @admin_bank, status: :created, location: @admin_bank }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_bank.errors, status: :unprocessable_content }
       end
     end
@@ -59,10 +59,10 @@ class Admin::BanksController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_bank.update(bank_params)
-        format.html { redirect_to admin_bank_path(@admin_bank), notice: t(:bank, scope: [:activerecord, :ad_models]) + t(:message_success_update)}
+        format.html { redirect_to admin_bank_path(@admin_bank), notice: t(:bank, scope: [:activerecord, :models]) + t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_bank.errors, status: :unprocessable_content }
       end
     end

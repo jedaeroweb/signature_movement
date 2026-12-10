@@ -1,5 +1,7 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!, only: [:create, :destroy]
+  before_action :set_comment, only: [:destroy]
+  before_action -> { authorize_owner!(@comment, request.referrer || root_path) }, only: [:destroy]
 
   def create
     commentable = commentable_type.constantize.find(commentable_id)
@@ -16,7 +18,6 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-    @comment = Comment.find_by(id: params[:id])
     @comment.delete
     respond_to do |format|
       format.html { redirect_to(request.referrer, :notice => '댓글이 삭제되었습니다.')}
@@ -25,6 +26,10 @@ class CommentsController < ApplicationController
   end
 
   private
+
+  def set_comment
+    @comment = Comment.find(params[:id])
+  end
 
   def comment_params
     params.require(:comment).permit(:body, :commentable_id, :commentable_type, :comment_id, :user_id)

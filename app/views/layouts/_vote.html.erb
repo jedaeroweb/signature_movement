@@ -1,17 +1,17 @@
-<div class="vote" data-controller="vote">
-  <% if user_signed_in? %>
-    <%= link_to polymorphic_path([:like, vote_model]), method: :put, data: { action: "vote#vote"} do %>
-      <span class="material-icons
-        <% if current_user.voted_for? vote_model %> already-vote
-        <% end %>">thumb_up</span>
+<%# 좋아요 버튼. 누르면 페이지 이동 없이 숫자만 바뀐다 (vote_controller.js) %>
+<% if user_signed_in? %>
+  <% voted = current_user.voted_for?(vote_model) %>
+  <div class="vote" data-controller="vote" data-vote-url-value="<%= polymorphic_path([:like, vote_model], format: :json) %>">
+    <button type="button" data-action="vote#vote" data-vote-target="button" aria-label="좋아요" aria-pressed="<%= voted ? true : false %>">
+      <span class="material-icons<%= ' already-vote' if voted %>" data-vote-target="icon" aria-hidden="true">thumb_up</span>
+      <span class="text" data-vote-target="count"><%= vote_model.cached_votes_up %></span>
+    </button>
+  </div>
+<% else %>
+  <div class="vote">
+    <%= link_to new_user_session_path, 'aria-label': '좋아요', data: { confirm: "로그인 후에 사용 가능합니다.\n지금 로그인 하시겠습니까?" } do %>
+      <span class="material-icons" aria-hidden="true">thumb_up</span>
       <span class="text"><%= vote_model.cached_votes_up %></span>
     <% end %>
-  <% else %>
-    <%= link_to polymorphic_path([:like, vote_model]),
-                method: :put,
-                data: { confirm: "로그인 후에 사용 가능합니다.\n지금 로그인 하시겠습니까?" } do %>
-      <span class="material-icons" data-vote-target="icon">thumb_up</span>
-      <span class="text" data-vote-target="count"><%= vote_model.cached_votes_up %></span>
-    <% end %>
-  <% end %>
-</div>
+  </div>
+<% end %>

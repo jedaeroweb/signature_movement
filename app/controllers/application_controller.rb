@@ -119,6 +119,23 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:account_update) { |u| u.permit(:email, :password, :password_confirmation, :current_password, user_pictures_attributes: [:id, :picture, :_destroy]) }
   end
 
+  # 세션이 아직 없는 첫 방문자는 session id가 nil이라 impressionist가 에러를 내므로 세션 없이 기록
+  def session_hash
+    super if request.session_options[:id]
+  end
+
+  # 안보임(enable=false) 글은 관리자 외에는 404
+  def ensure_visible!(record)
+    raise ActiveRecord::RecordNotFound unless record.enable || admin_signed_in?
+  end
+
+  # 작성자와 관리자만 통과. 레코드를 불러오는 before_action 뒤에 사용할 것
+  def authorize_owner!(record, denied_path = { action: :index })
+    return if admin_signed_in? || (user_signed_in? && record.user_id == current_user.id)
+
+    redirect_to denied_path, alert: "권한이 없습니다.", status: :see_other
+  end
+
   def admin_signed_in?
     user_signed_in? && current_user.admin?
   end

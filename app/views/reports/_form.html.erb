@@ -16,7 +16,7 @@
     <div class="card-body">
       <div class="form-group">
         <%= form.label :report_category_id, :class => 'form-label' %>
-        <%= form.select :report_category_id, options_from_collection_for_select(ReportCategory.where(:enable => true).all, 'id', 'title', report.report_category_id), {}, { :class => "form-control input-lg" } %>
+        <%= form.select :report_category_id, options_from_collection_for_select(ReportCategory.where(enable: true).or(ReportCategory.where(id: report.report_category_id)), 'id', 'title', report.report_category_id), {}, { :class => "form-control input-lg" } %>
       </div>
       <div class="form-group">
         <%= form.label :title, :class => 'form-label' %>
@@ -24,7 +24,7 @@
       </div>
       <div class="form-group">
         <h3><%= form.label :content %></h3>
-        <%= form.rich_text_area :content %>
+        <%= form.rich_text_area :content, value: editor_content(form.object.content) %>
       </div>
     </div>
   </div>

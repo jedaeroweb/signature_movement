@@ -1,55 +1,46 @@
 <% breadcrumb :user, @user %>
-<section id="sl_user_show" class="sub_main">
-  <div class="row">
-    <div class="slboard_content col-12" itemscope itemtype="http://schema.org/Person">
-      <h3 itemprop="name"><%=  @user.name %></h3>
-      <div class="sl_content_main">
-        <p class="p-4 media rounded-3"><%= @user.description %></p>
-        <div class="vote" data-controller="vote">
-        <% if user_signed_in? %>
-    <%= link_to like_user_path(@user), method: :put do %>
-      <span class="material-icons
-        <% if current_user.voted_for? @user %> already-vote
-        <% end %>">thumb_up</span><span class="text"> <%= @user.cached_votes_up %></span>
-    <% end %>
-  <% else %>
-    <%= link_to like_user_path(@user), { method: :put, :class => "confirm_login",  'data-action'=>"vote#vote" } do %>
-      <span class="material-icons" data-vote-target="icon">thumb_up</span><span class="text" data-vote-target="count"> <%= @user.cached_votes_up %></span>
-    <% end %>
-  <% end %>
-        </div>
-        <% if @user.user_pictures.any? %>
-          <div class="user-pictures d-flex flex-wrap gap-3">
-            <% @user.user_pictures.each do |picture| %>
-              <% next unless picture.picture? %>
+<% pictures = @user.user_pictures.select(&:picture?) %>
+<section class="sub_main" data-controller="hello">
+  <article class="home-card signature-detail" itemscope itemtype="http://schema.org/Person">
+    <header class="signature-detail-head">
+      <% if pictures.any? %>
+        <%= link_to pictures.first.picture.url, :class => 'signature-photo', :title => '사진 크게 보기', "data-fancybox" => "gallery" do %>
+          <%= image_tag pictures.first.picture.medium_thumb.url, :alt => "#{@user.name} 사진", :itemprop => 'image' %>
+        <% end %>
+      <% else %>
+        <span class="signature-photo material-icons" aria-hidden="true">person</span>
+      <% end %>
+      <div>
+        <h2 itemprop="name"><%= @user.name %></h2>
+        <time datetime="<%= @user.created_at.to_date.iso8601 %>"><%= @user.created_at.strftime('%Y.%m.%d') %> 서명</time>
+      </div>
+    </header>
 
-              <div class="user-picture">
-                <%= image_tag picture.picture.url,
-                              class: "img-thumbnail",
-                              width: 160 %>
-              </div>
-            <% end %>
-          </div>
-        <% else %>
-          <p class="text-muted">등록된 이미지가 없습니다.</p>
+    <% if @user.description.present? %>
+      <blockquote itemprop="description"><%= @user.description %></blockquote>
+    <% end %>
+
+    <% if pictures.many? %>
+      <div class="signature-pictures">
+        <% pictures.drop(1).each do |user_picture| %>
+          <%= link_to user_picture.picture.url, :title => '사진 크게 보기', "data-fancybox" => "gallery" do %>
+            <%= image_tag user_picture.picture.small_thumb.url, :alt => "#{@user.name} 사진" %>
+          <% end %>
         <% end %>
       </div>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col-12">
-      <%= render partial: "comments/templete", locals: {commentable: @user, new_comment: @comment} %>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="btn-group btn-group-lg col-12 mt-3" role="group" >
-      <%=link_to t(:link_list),reports_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-    </div>
-    <% if can? :update, @user and @user.id == current_user.id %>
-      &nbsp; | &nbsp;
-      <%= link_to t(:link_edit), edit_user_path(@user) %>
     <% end %>
+
+    <div class="signature-detail-foot">
+      <%= render 'layouts/vote', vote_model: @user %>
+      <% if @user == current_user %>
+        <%= link_to '내 서명 수정', sign_path, :class => 'btn btn-outline-primary' %>
+      <% elsif !user_signed_in? %>
+        <%= link_to '나도 서명하기', new_user_registration_path, :class => 'btn btn-primary' %>
+      <% end %>
     </div>
+  </article>
+
+  <%= render partial: "comments/templete", locals: {commentable: @user, new_comment: @comment} %>
+
+  <%= link_to t(:link_list), users_path, :class => 'btn btn-secondary' %>
 </section>

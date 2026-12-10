@@ -4,8 +4,8 @@
 			<% if admin_signed_in? %>
 				<li id="admin-info">
 					<%= link_to edit_admin_registration_path do %>
-						<% if current_admin.photo.present? %>
-							<%= image_tag(current_admin.photo.picture.small_thumb.url, { :height => 50, :width => 50 }) %>
+						<% if (admin_picture = current_admin.user_pictures.first) %>
+							<%= image_tag(admin_picture.picture.small_thumb.url, { :height => 50, :width => 50 }) %>
 						<% end %>
 						<%= current_admin.name %>
 					<% end %>

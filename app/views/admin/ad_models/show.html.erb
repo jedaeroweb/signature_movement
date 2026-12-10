@@ -1,30 +1,15 @@
-<div class="sl_show">
-	<p>
-		<b><%=t(:title,scope:[:activerecord,:attributes,:propose]) %></b>
-		<%= @admin_model.title %>
-	</p>
-	<p>
-		<b><%=t(:description,scope:[:activerecord,:attributes,:propose]) %></b>
+<%= render layout: 'admin/shared/show', locals: { record: @admin_model, title: @admin_model.title, fields: [
+  ['작성자', (link_to(@admin_model.user.name, [:admin, @admin_model.user]) if @admin_model.user)]
+] } do %>
+	<% if @admin_model.photo? %>
+		<div class="admin-photo"><%= image_tag @admin_model.photo.large_thumb.url, alt: @admin_model.title %></div>
+	<% end %>
+	<section class="admin-content">
+		<h3><%= AdModel.human_attribute_name(:description) %></h3>
 		<%= simple_format(@admin_model.description) %>
-	</p>
-	<p>
-		<b><%=t(:content,scope:[:activerecord,:attributes,:propose]) %></b>
-		<%= simple_format(@admin_model.content) %>
-	</p>
-	<p>
-		<b><%=t(:enable,scope:[:activerecord,:attributes,:propose]) %></b>
-		<%=raw flagToString(@admin_model.enable) %>
-	</p>
-	<p>
-  	<b><%=t(:label_created_at) %></b>
-  	<%= @admin_model.created_at %>
-  </p>
-  <p>
-  	<b><%=t(:label_updated_at) %></b>
-  	<%= @admin_model.created_at %>
-  </p>
-</div>
-<% if can? :update, @admin_model %>
-<%= link_to t(:link_edit), edit_admin_ad_model_path(@admin_model) %> |
+	</section>
+	<section class="admin-content">
+		<h3><%= AdModel.human_attribute_name(:content) %></h3>
+		<%= rich_content(@admin_model.content) %>
+	</section>
 <% end %>
-<%= link_to t(:link_list), admin_ad_models_path %>

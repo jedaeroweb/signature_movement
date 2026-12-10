@@ -1,19 +1,9 @@
-<script>
-    function showHide(id) {
-        var obj = document.getElementById(id);
-        if (obj.style.display == 'none')
-            obj.style.display = 'block';
-        else
-            obj.style.display = 'none';
-    }
-</script>
-<div data-controller="comment">
-<div class="comments-header">
-  <h4>댓글 (<%= commentable.comment_threads.count %>)</h4>
-</div>
-
-<div class="comments-container"  data-comment-target="commentList">
-  <%= render partial: "comments/reply", locals: {comments: commentable.root_comments,new_comment: new_comment} %>
-</div>
-<%= render partial: "comments/form", locals: {new_comment: new_comment} %>
-</div>
+<section class="comments">
+  <h3>댓글 <small><%= commentable.comment_threads.count %></small></h3>
+  <%= render partial: "comments/reply", locals: {comments: commentable.root_comments, new_comment: new_comment} %>
+  <% if user_signed_in? %>
+    <%= render partial: "comments/form", locals: {new_comment: new_comment} %>
+  <% else %>
+    <p class="comments-login"><%= link_to '로그인', new_user_session_path %>하면 댓글을 쓸 수 있습니다.</p>
+  <% end %>
+</section>

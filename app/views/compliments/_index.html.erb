@@ -1,14 +1,21 @@
-<article class="bg-body rounded-3 p-3">
-  <h3><%= t(:compliment, scope: [:activerecord, :models]) %></h3>
-  <%= link_to t(:link_more), compliments_path, :class => 'more' %>
-  <% unless @compliments.empty? %>
-    <ul>
-      <% @compliments.each do |compliment| %>
-        <li><%= compliment.user.name %> : <%= link_to compliment.title.truncate(17), compliment %>
-          <span class="date d-none d-sm-block"><%= time_ago_in_words compliment.created_at.to_date %></span></li>
-      <% end %>
-    </ul>
-  <% else %>
-    <p><%= t(:no_data) %></p>
-  <% end %>
-</article>
+<section>
+  <div class="home-head">
+    <h2><%= Compliment.model_name.human %></h2>
+    <%= link_to t(:link_more), compliments_path, :title => "#{Compliment.model_name.human} 더보기" %>
+  </div>
+  <div class="home-card">
+    <% unless @compliments.empty? %>
+      <ul class="home-list">
+        <% @compliments.each do |compliment| %>
+          <li>
+            <%= link_to compliment.title, compliment, :title => compliment.title %>
+            <span class="home-author"><%= compliment.user&.name %></span>
+            <time datetime="<%= compliment.created_at.to_date.iso8601 %>"><%= compliment.created_at.strftime('%Y.%m.%d') %></time>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="home-empty"><%= t(:no_data) %></p>
+    <% end %>
+  </div>
+</section>

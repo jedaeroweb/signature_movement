@@ -1,16 +1,20 @@
-<article class="bg-body rounded-3 p-3">
-  <h3 class="text-hide">KB관련 기사</h3>
-  <div>
+<section>
+  <div class="home-head">
+    <h2>KB관련 기사</h2>
+    <%= link_to t(:link_more), articles_path, :title => "KB관련 기사 더보기" %>
+  </div>
+  <div class="home-card">
     <% unless @articles.empty? %>
-      <ul>
+      <ul class="home-list">
         <% @articles.each do |article| %>
-          <li><%= link_to(article.title, article.url, { :target => '_blank' }) %>
-            <span class="date d-none d-sm-block"><%= time_ago_in_words article.created_at.to_date %></span></li>
+          <li>
+            <%= link_to article.title, article.url, :title => article.title, :target => '_blank', :rel => 'noopener' %>
+            <time datetime="<%= article.created_at.to_date.iso8601 %>"><%= article.created_at.strftime('%Y.%m.%d') %></time>
+          </li>
         <% end %>
       </ul>
     <% else %>
-      <p><%= t(:no_data) %></p>
+      <p class="home-empty"><%= t(:no_data) %></p>
     <% end %>
-    <%= link_to t(:link_more), articles_path, :class => 'more none_more', :title => 'KB관련 기사 더보기' %>
   </div>
-</article>
+</section>

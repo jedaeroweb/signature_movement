@@ -1,0 +1,32 @@
+<%# 피해신고, 칭찬 상세 공통 틀
+    record: 글, tags: 분류 이름 배열 %>
+<section class="post-detail sub_main">
+  <article class="home-card" itemscope itemtype="http://schema.org/Article">
+    <div class="post-head">
+      <% tags.compact.each do |tag_name| %>
+        <span class="post-tag"><%= tag_name %></span>
+      <% end %>
+      <h2 itemprop="headline"><%= record.title %></h2>
+      <p>
+        <% if record.user %><%= link_to record.user.name, user_path(record.user), :itemprop => 'author' %><% end %>
+        <time datetime="<%= record.created_at.to_date.iso8601 %>" itemprop="datePublished"><%= record.created_at.strftime('%Y.%m.%d') %></time>
+      </p>
+    </div>
+
+    <div class="post-body" itemprop="text"><%= rich_content(record.content) %></div>
+
+    <div class="post-foot">
+      <%= render 'layouts/vote', vote_model: record %>
+      <% if user_signed_in? && (record.user_id == current_user.id || admin_signed_in?) %>
+        <div>
+          <%= link_to t(:link_edit), edit_polymorphic_path(record), :class => 'btn btn-sm btn-outline-primary' %>
+          <%= link_to t(:link_delete), polymorphic_path(record), :method => :delete, :data => { :confirm => t(:delete_confirm) }, :class => 'btn btn-sm btn-outline-danger' %>
+        </div>
+      <% end %>
+    </div>
+  </article>
+
+  <%= render partial: "comments/templete", locals: {commentable: record, new_comment: new_comment} %>
+
+  <%= link_to t(:link_list), polymorphic_path(record.class), :class => 'btn btn-secondary' %>
+</section>

@@ -1,0 +1,27 @@
+<% breadcrumb :proposes %>
+<div id="propose_show" class="sub_main">
+  <div class="row">
+    <article class="slboard_content col-12">
+      <div class="sl_content_header">
+        <h3><%= @propose.title %></h3>
+        <p>
+          작성자 : <span><%= link_to @propose.user.name, user_path(@propose.user) %></span>
+          <%= t(:label_created_at) %> : <span><%= get_dt_format(@propose.created_at.to_date) %></span>
+        </p>
+      </div>
+      <div class="sl_content_main">
+        <div class="sl_content_text"><%= simple_format @propose.content %></div>
+      </div>
+    </article>
+  </div>
+  <div class="row">
+    <div class="btn-group btn-group-lg col-12" role="group" style="margin-top:3rem">
+      <%= link_to t(:link_list), proposes_path, class: 'btn btn-secondary btn-large btn-block' %>
+    </div>
+  </div>
+</div>
+<% content_for :json_ld do %>
+  <script type="application/ld+json">
+    <%= raw(json_escape(JSON.pretty_generate(json_ld_for_article(@propose)))) %>
+  </script>
+<% end %>

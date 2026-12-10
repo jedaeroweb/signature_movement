@@ -1,30 +1,8 @@
-<div class="sl_show">
-	<p>
-		<b><%=t(:title,scope:[:activerecord,:attributes,:article]) %></b>
-		<%= @admin_article.title %>
-	</p>
-	<p>
-		<b><%=t(:description,scope:[:activerecord,:attributes,:article]) %></b>
-		<%= @admin_article.description %>
-	</p>
-	<p>
-		<b><%=t(:url,scope:[:activerecord,:attributes,:article]) %></b>
-		<%= @admin_article.url %>
-	</p>
-	<p>
-		<b><%=t(:enable,scope:[:activerecord,:attributes,:article]) %></b>
-		<%=raw flagToString(@admin_article.enable) %>
-	</p>
-	<p>
-  	<b><%=t(:label_created_at) %></b>
-  	<%= @admin_article.created_at %>
-  </p>
-  <p>
-  	<b><%=t(:label_updated_at) %></b>
-  	<%= @admin_article.created_at %>
-  </p>
-</div>
-<% if can? :update, @admin_article %>
-<%= link_to t(:link_edit), edit_admin_article_path(@admin_article) %> |
+<%= render layout: 'admin/shared/show', locals: { record: @admin_article, title: @admin_article.title, fields: [
+  [Article.human_attribute_name(:url), (@admin_article.url.to_s.match?(%r{\Ahttps?://}i) ? link_to(@admin_article.url, @admin_article.url, target: '_blank', rel: 'noopener') : @admin_article.url)]
+] } do %>
+	<section class="admin-content">
+		<h3><%= Article.human_attribute_name(:description) %></h3>
+		<%= simple_format(@admin_article.description.presence || '-') %>
+	</section>
 <% end %>
-<%= link_to t(:link_list), admin_articles_path %>

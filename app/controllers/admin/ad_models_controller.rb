@@ -41,7 +41,7 @@ class Admin::AdModelsController < Admin::AdminController
   # POST /admin/ad_models
   # POST /admin/ad_models.json
   def create
-    @admin_model = AdModel.new(ad_model_params)
+    @admin_model = AdModel.new(ad_model_params.merge(user_id: current_user.id))
 
 
     if @admin_model.save
@@ -56,10 +56,10 @@ class Admin::AdModelsController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_model.update(ad_model_params)
-        format.html { redirect_to admin_model_path(@admin_model), notice: t(:ad_model, scope: [:activerecord, :ad_models]) + t(:message_success_update)}
+        format.html { redirect_to admin_ad_model_path(@admin_model), notice: t(:ad_model, scope: [:activerecord, :models]) + t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_model.errors, status: :unprocessable_content }
       end
     end
@@ -71,7 +71,7 @@ class Admin::AdModelsController < Admin::AdminController
     @admin_model.destroy
 
     respond_to do |format|
-      format.html { redirect_to admin_models_path}
+      format.html { redirect_to admin_ad_models_path}
       format.json { head :no_content }
     end
   end
@@ -84,6 +84,6 @@ class Admin::AdModelsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def ad_model_params
-    params.require(:ad_model).permit(:title, :photo, :photo_cache, :description, :content, :enable).merge(user_id: current_user.id)
+    params.require(:ad_model).permit(:title, :photo, :photo_cache, :description, :content, :enable)
   end
 end

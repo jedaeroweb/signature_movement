@@ -1,6 +1,7 @@
 class ProposesController < ApplicationController
   load_and_authorize_resource  except: [:index, :show, :create]  
   before_action :set_propose, only: [:show, :edit, :update, :destroy]
+  before_action -> { authorize_owner!(@propose) }, only: [:edit, :update, :destroy]
 
   def initialize(*params)
     super(*params)
@@ -11,7 +12,7 @@ class ProposesController < ApplicationController
   # GET /proposes
   # GET /proposes.json
   def index
-    @proposes = Propose.order('id desc').page(params[:page]).per(5)
+    @proposes = Propose.where(enable: true).order('id desc').page(params[:page]).per(5)
 
     respond_to do |format|
       format.html # index.html.erb
@@ -22,6 +23,9 @@ class ProposesController < ApplicationController
   # GET /proposes/1
   # GET /proposes/1.json
   def show
+    ensure_visible!(@propose)
+    @title=@propose.title
+
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @propose }
@@ -54,7 +58,7 @@ class ProposesController < ApplicationController
         format.html { redirect_to proposes_url, :notice=> @controller_name +t(:message_success_create)}
         format.json { render json: @propose, status: :created, location: @propose }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @propose.errors, status: :unprocessable_content }
       end
     end
@@ -68,7 +72,7 @@ class ProposesController < ApplicationController
         format.html { redirect_to proposes_url, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @propose.errors, status: :unprocessable_content }
       end
     end
@@ -86,7 +90,7 @@ class ProposesController < ApplicationController
 
   private
     # Use callbacks to share common setup or constraints between actions.
-    def set_compliment
+    def set_propose
       @propose = Propose.find(params[:id])
     end
 

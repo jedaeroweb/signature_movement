@@ -45,10 +45,10 @@ class Admin::FaqCategoriesController < Admin::AdminController
 
     respond_to do |format|
       if @admin_faq_category.save
-        format.html { redirect_to admin_faq_category_path(@admin_faq_category), notice: t(:faq_category, scope: [:activerecord, :ad_models]) + t(:message_success_create)}
+        format.html { redirect_to admin_faq_category_path(@admin_faq_category), notice: t(:faq_category, scope: [:activerecord, :models]) + t(:message_success_create)}
         format.json { render json: @admin_faq_category, status: :created, location: @admin_faq_category }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_faq_category.errors, status: :unprocessable_content }
       end
     end
@@ -59,10 +59,10 @@ class Admin::FaqCategoriesController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_faq_category.update(faq_category_params)
-        format.html { redirect_to admin_faq_category_path(@admin_faq_category), notice: t(:faq_category, scope: [:activerecord, :ad_models]) + t(:message_success_update)}
+        format.html { redirect_to admin_faq_category_path(@admin_faq_category), notice: t(:faq_category, scope: [:activerecord, :models]) + t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_faq_category.errors, status: :unprocessable_content }
       end
     end
@@ -87,6 +87,6 @@ class Admin::FaqCategoriesController < Admin::AdminController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def faq_category_params
-      params.require(:faq_category).permit(:id,:faq_category_id,:title)
+      params.require(:faq_category).permit(:id,:faq_category_id,:title,:enable)
     end
 end

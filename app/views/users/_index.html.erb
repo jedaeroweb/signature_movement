@@ -1,38 +1,31 @@
-<section id="main_user" data-controller="hello">
-  <h2 class="text-hide">KB망하게 하기 서명 목록</h2>
-  <% unless @users.empty? %>
-    <% @users.each do |user| %>
-      <article class="users media shadow-sm rounded">
-        <div class="media-left">
-          <% if user.user_pictures.exists? %>
-            <a href="big-image2.jpg">
-            <%= link_to  user.user_pictures[0].picture.url, :class => 'simple_image media-object mr-3', :title => user.name, "data-fancybox"=>"gallery" do %>
-                <%=image_tag(user.user_pictures[0].picture.small_thumb.url, :alt => user.name) %>
-              <% end %>
-          <% else %>
-            <div  class="media-object mr-3" >
-            <span class="material-icons">person</span>
-            </div>
-          <% end %>
-        </div>
-        <div class="media-body">
-          <h4 itemprop="name" class="media-heading"><%= link_to user.name, user_path(user) %></h4>
-          <p itemprop="description"><%= user.description %></p>
-
-          <%=render 'layouts/vote', vote_model: user  %>
-        </div>
-      </article>
+<section id="main_user">
+  <div class="home-head">
+    <h2>KB망하게 하기 서명 <small><%= number_with_delimiter(@user_count || @users.total_count) %>명</small></h2>
+    <% if user_signed_in? || !current_page?(root_path) %>
+      <%= link_to t(:sign), (user_signed_in? ? sign_path : new_user_registration_path), :class => 'btn btn-sm btn-primary' %>
     <% end %>
+    <% if current_page?(root_path) %>
+      <%= link_to t(:link_more), users_path, :title => '망하게하기 서명 더보기' %>
+    <% end %>
+  </div>
+  <% unless @users.empty? %>
+    <div class="signature-list">
+      <% @users.each do |user| %>
+        <article class="home-card signature">
+          <% if (user_picture = user.user_pictures.first) %>
+            <span class="signature-photo"><%= image_tag(user_picture.picture.small_thumb.url, :alt => '') %></span>
+          <% else %>
+            <span class="signature-photo material-icons" aria-hidden="true">person</span>
+          <% end %>
+          <div class="signature-body">
+            <h3 itemprop="name"><%= link_to user.name, user_path(user), :class => 'stretched-link' %></h3>
+            <p itemprop="description"><%= user.description %></p>
+          </div>
+          <%= render 'layouts/vote', vote_model: user %>
+        </article>
+      <% end %>
+    </div>
   <% else %>
-    <p><%= t(:no_data) %></p>
-  <% end %>
-  <% if current_page?(root_path) %>
-    <%= link_to t(:link_more), users_path, :class => 'more none_more', :title => '망하게하기 서명 더보기' %>
+    <p class="home-card home-empty"><%= t(:no_data) %></p>
   <% end %>
 </section>
-<div id="sign_up">
-  <span class="badge bg-secondary"><%= @user_count %></span>명이 서명하였습니다.
-    <%= link_to sign_path do %>
-      <b><%= t(:sign) %></b>
-  <% end %>
-</div>

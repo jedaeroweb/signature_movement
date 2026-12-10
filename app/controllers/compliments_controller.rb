@@ -2,6 +2,7 @@ class ComplimentsController < ApplicationController
   load_and_authorize_resource  except: [:index, :show, :create]
   impressionist :actions=>[:show]
   before_action :set_compliment, only: [:show, :edit, :update, :destroy, :upvote, :downvote]
+  before_action -> { authorize_owner!(@compliment) }, only: [:edit, :update, :destroy]
 
   def initialize(*params)
     super(*params)
@@ -12,12 +13,13 @@ class ComplimentsController < ApplicationController
   # GET /notices
   # GET /notices.json
   def index
-    @compliments = Compliment.order('id desc').page(params[:page]).per(10)
+    @compliments = Compliment.where(enable: true).order('id desc').page(params[:page]).per(10)
   end
 
   # GET /notices/1
   # GET /notices/1.json
   def show
+    ensure_visible!(@compliment)
     @title=@compliment.title
     @meta_description=@compliment.content.to_s
     @comment  = Comment.build_from(@compliment, current_user, "")
@@ -30,22 +32,19 @@ class ComplimentsController < ApplicationController
 
   # GET /notices/1/edit
   def edit
-    if @compliment.user_id!=current_user.id
-      redirect_to @compliment, :alert=> "권한이 없습니다."
-    end
   end
 
   # POST /compliments
   # POST /compliments.json
   def create
-    @compliment = Compliment.new(compliment_params)
+    @compliment = Compliment.new(compliment_params.merge(user_id: current_user.id))
 
     respond_to do |format|
       if @compliment.save
         format.html { redirect_to @compliment, :notice=> @controller_name +t(:message_success_create)}
         format.json { render json: @compliment, status: :created, location: @compliment }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @compliment.errors, status: :unprocessable_content }
       end
     end
@@ -59,7 +58,7 @@ class ComplimentsController < ApplicationController
         format.html { redirect_to @compliment, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @compliment.errors, status: :unprocessable_content }
       end
     end
@@ -107,6 +106,6 @@ class ComplimentsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def compliment_params
-      params.require(:compliment).permit(:compliment_category_id, :bank_id, :title, :content).merge(user_id: current_user.id)
+      params.require(:compliment).permit(:compliment_category_id, :bank_id, :title, :content)
     end
 end

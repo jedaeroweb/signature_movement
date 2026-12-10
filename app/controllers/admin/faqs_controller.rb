@@ -8,7 +8,7 @@ class Admin::FaqsController < Admin::AdminController
 
       @admin_faq_categories=FaqCategory.where(:enable=>true)
 
-      if(params[:blog_category_id])
+      if(params[:faq_category_id])
         @admin_faq_category_id=params[:faq_category_id].to_i
         @admin_faqs = Faq.where(:faq_category_id=>@admin_faq_category_id).order(id:'desc').page(params[:page]).per(params[:per_page])
       else
@@ -24,11 +24,9 @@ class Admin::FaqsController < Admin::AdminController
   # GET /admin/faqs/1
   # GET /admin/faqs/1.json
   def show
-    @admin_faq_content=FaqContent.find(params[:id])
-
     respond_to do |format|
       format.html # index.html.erb
-      format.json { render json: @admin_faqContent }
+      format.json { render json: @admin_faq }
     end
   end
 
@@ -36,7 +34,6 @@ class Admin::FaqsController < Admin::AdminController
   # GET /admin/faqs/new.json
   def new
     @admin_faq = Faq.new
-    @admin_faq.build_faq_content
     @admin_faq_categories = FaqCategory.all
     @admin_faq_category_id=params[:faq_category_id]
 
@@ -59,10 +56,10 @@ class Admin::FaqsController < Admin::AdminController
 
     respond_to do |format|
       if @admin_faq.save
-        format.html { redirect_to admin_faq_path(@admin_faq), :notice=> t(:faq, scope: [:activerecord, :ad_models]) +t(:message_success_create)}
+        format.html { redirect_to admin_faq_path(@admin_faq), :notice=> t(:faq, scope: [:activerecord, :models]) +t(:message_success_create)}
         format.json { render json: @admin_faq, status: :created, location: @admin_faq }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_faq.errors, status: :unprocessable_content }
       end
     end
@@ -75,10 +72,10 @@ class Admin::FaqsController < Admin::AdminController
 
     respond_to do |format|
       if @admin_faq.update(faq_params)
-        format.html { redirect_to admin_faq_path(@admin_faq), :notice=> t(:faq, scope: [:activerecord, :ad_models]) +t(:message_success_update)}
+        format.html { redirect_to admin_faq_path(@admin_faq), :notice=> t(:faq, scope: [:activerecord, :models]) +t(:message_success_update)}
         format.json { head :ok }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_faq.errors, status: :unprocessable_content }
       end
     end
@@ -103,6 +100,6 @@ class Admin::FaqsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def faq_params
-    params.require(:faq).permit(:id,:faq_category_id,:title, :enable, faq_content_attributes: [:id,:content])
+    params.require(:faq).permit(:id,:faq_category_id,:title, :enable, :content)
   end
 end

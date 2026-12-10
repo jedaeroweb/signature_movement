@@ -1,5 +1,5 @@
 class ArticlesController < ApplicationController
-  before_action :authenticate_user!, :except => [:index,:show]
+  before_action :authenticate_admin!, except: [:index, :show]
   before_action :set_article, only: [:show, :edit, :update, :destroy]
 
   def initialize(*params)
@@ -11,7 +11,7 @@ class ArticlesController < ApplicationController
   # GET /articles
   # GET /articles.json
   def index
-    @articles = Article.order('id desc').page(params[:page]).per(10)
+    @articles = Article.where(enable: true).order('id desc').page(params[:page]).per(10)
 
     respond_to do |format|
       format.html # index.html.erb
@@ -22,6 +22,7 @@ class ArticlesController < ApplicationController
   # GET /articles/1
   # GET /articles/1.json
   def show
+    ensure_visible!(@article)
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @article }
@@ -54,7 +55,7 @@ class ArticlesController < ApplicationController
         format.html { redirect_to articles_url, :notice=> @controller_name +t(:message_success_create)}
         format.json { render json: @article, status: :created, location: @article }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @article.errors, status: :unprocessable_content }
       end
     end
@@ -68,7 +69,7 @@ class ArticlesController < ApplicationController
         format.html { redirect_to @article, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @article.errors, status: :unprocessable_content }
       end
     end

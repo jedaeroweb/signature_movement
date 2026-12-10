@@ -1,16 +1,21 @@
-<article class="bg-body rounded-3 p-3">
-  <h3 class="text-hide">공지사항</h3>
-  <div>
+<section>
+  <div class="home-head">
+    <h2>공지사항</h2>
+    <%= link_to t(:link_more), notices_path, :title => "공지사항 더보기" %>
+  </div>
+  <div class="home-card">
     <% unless @notices.empty? %>
-      <ul>
+      <ul class="home-list">
         <% @notices.each do |notice| %>
-          <li><%= notice.user.name %> : <%= link_to(notice.title, notice) %>
-            <span class="date d-none d-sm-block"><%= time_ago_in_words notice.created_at.to_date %></span></li>
+          <li>
+            <%= link_to notice.title, notice, :title => notice.title %>
+            <span class="home-author"><%= notice.user&.name %></span>
+            <time datetime="<%= notice.created_at.to_date.iso8601 %>"><%= notice.created_at.strftime('%Y.%m.%d') %></time>
+          </li>
         <% end %>
       </ul>
     <% else %>
-      <p><%= t(:no_data) %></p>
+      <p class="home-empty"><%= t(:no_data) %></p>
     <% end %>
-    <%= link_to t(:link_more), notices_path, :class => 'more none_more', :title => '공지사항 더보기' %>
   </div>
-</article>
+</section>

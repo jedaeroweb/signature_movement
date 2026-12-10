@@ -45,10 +45,10 @@ class Admin::UsersController < Admin::AdminController
 
     respond_to do |format|
       if @admin_user.save
-        format.html { redirect_to admin_user_path(@admin_user), notice: t(:user, scope: [:activerecord, :ad_models]) +t(:message_success_create) }
+        format.html { redirect_to admin_user_path(@admin_user), notice: t(:user, scope: [:activerecord, :models]) +t(:message_success_create) }
         format.json { render json: @admin_user, status: :created, location: @admin_user }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @admin_user.errors, status: :unprocessable_content }
       end
     end
@@ -59,10 +59,10 @@ class Admin::UsersController < Admin::AdminController
   def update
     respond_to do |format|
       if @admin_user.update(user_params)
-        format.html { redirect_to admin_user_path(@admin_user), notice: t(:user, scope: [:activerecord, :ad_models]) +t(:message_success_update) }
+        format.html { redirect_to admin_user_path(@admin_user), notice: t(:user, scope: [:activerecord, :models]) +t(:message_success_update) }
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @admin_user.errors, status: :unprocessable_content }
       end
     end
@@ -87,6 +87,9 @@ class Admin::UsersController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def user_params
-    params.require(:user).permit(:id, :name, :email, :password, :description, :photo)
+    permitted = params.require(:user).permit(:id, :name, :email, :password, :description, :enable, user_pictures_attributes: [:id, :picture])
+    # 비밀번호를 비워 두면 기존 비밀번호 유지
+    permitted.delete(:password) if permitted[:password].blank?
+    permitted
   end
 end

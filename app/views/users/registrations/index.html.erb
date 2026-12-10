@@ -6,10 +6,10 @@
 	<% unless @users.empty? %>		
 	<% @users.each do |user| %>
 	<article class="user_info" itemscope itemtype="http://schema.org/Person">
-		<% if user.photo? %>
-			<%=link_to image_tag(user.photo.small_thumb,:alt=>user.name),user.photo.large_thumb.url,:class=>'simple_image',:title=>user.name,:itemprop=>"image" %>
+		<% if (user_picture = user.user_pictures.first) %>
+			<%=link_to image_tag(user_picture.picture.small_thumb.url,:alt=>user.name),user_picture.picture.url,:class=>'simple_image',:title=>user.name,:itemprop=>"image" %>
 		<% else %>
-			<%=image_tag 'anon.png',:alt=>user.name,:itemprop=>"image" %>
+			<%=image_tag '/images/anon.png',:alt=>user.name,:itemprop=>"image" %>
 		<% end %>
 	<dl>
 		<dt itemprop="name"><%=user.name %></dt>

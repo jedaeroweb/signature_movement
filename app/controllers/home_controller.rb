@@ -2,27 +2,21 @@ class HomeController < ApplicationController
   def index
     set_meta_tags canonical: root_url
 
-    if params[:tab]
-      if params[:tab]=='default'
-        @users = User.where.not(description: nil).order('id desc').page(params[:page]).per(12)
-        @user_count=User.where.not(description: nil).count
-      end
+    signed_users = User.where(enable: true).where.not(description: nil)
+    @user_count = signed_users.count
 
-      if params[:tab]=='notice'
-        @notices = Notice.order('id desc').page(0).per(12)
-      end
-
-      if params[:tab]=='article'
-        @articles = Article.order('id desc').page(0).per(12)
-      end
+    case params[:tab]
+    when 'notice'
+      @notices = Notice.where(enable: true).includes(:user).order('id desc').page(0).per(12)
+    when 'article'
+      @articles = Article.where(enable: true).order('id desc').page(0).per(12)
     else
-      @users = User.where.not(description: nil).order('id desc').page(params[:page]).per(12)
-      @user_count=User.where.not(description: nil).count
+      @users = signed_users.includes(:user_pictures).order('id desc').page(params[:page]).per(12)
     end
 
-    @ad_models=AdModel.order('id desc').page(0).per(5)
-    @reports = Report.order('id desc').page(0).per(5)
-    @compliments = Compliment.order('id desc').page(0).per(5)
+    @ad_models=AdModel.where(enable: true).order('id desc').page(0).per(5)
+    @reports = Report.where(enable: true).includes(:user).order('id desc').page(0).per(5)
+    @compliments = Compliment.where(enable: true).includes(:user).order('id desc').page(0).per(5)
 
     respond_to do |format|
       format.html
